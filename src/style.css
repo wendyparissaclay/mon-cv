@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source "../index.html";
+@source "./main.js";
 
 @font-face {
   font-family: "Inter Variable";

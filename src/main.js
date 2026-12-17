@@ -1,6 +1,4 @@
 import './style.css'
-import 'aos/dist/aos.css'
-import AOS from 'aos'
 
 const dataElement = document.querySelector('#cv-data')
 const app = document.querySelector('#app')
@@ -110,7 +108,7 @@ app.innerHTML = `
   </header>
 
   <main id="main" class="mx-auto max-w-6xl px-4 pb-16 pt-36 sm:px-6 sm:pt-32 lg:px-8">
-    <section id="accueil" class="scroll-mt-36 grid items-center gap-6 rounded-3xl bg-primary px-6 py-8 text-white sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-9 sm:px-10 sm:py-12" data-aos="fade-up">
+    <section id="accueil" class="scroll-mt-36 grid items-center gap-6 rounded-3xl bg-primary px-6 py-8 text-white sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-9 sm:px-10 sm:py-12">
       ${photo}
       <div class="min-w-0">
         <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-200">${escapeHtml(cv.ui.introLabel)}</p>
@@ -128,7 +126,7 @@ app.innerHTML = `
       </div>
     </section>
 
-    <section id="profil" class="scroll-mt-36 py-14 sm:py-16" aria-labelledby="profil-heading" data-aos="fade-up">
+    <section id="profil" class="scroll-mt-36 py-14 sm:py-16" aria-labelledby="profil-heading">
       ${sectionHeading('profil', cv.ui.profileHeading)}
       <p class="max-w-4xl text-lg leading-8 text-slate-700">${escapeHtml(cv.profile)}</p>
       <ul class="mt-6 flex flex-wrap gap-2" aria-label="${escapeHtml(cv.ui.profileHeading)}">
@@ -136,32 +134,32 @@ app.innerHTML = `
       </ul>
     </section>
 
-    <section id="experiences" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="experiences-heading" data-aos="fade-up">
+    <section id="experiences" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="experiences-heading">
       ${sectionHeading('experiences', cv.ui.experienceHeading)}
       <div class="grid gap-4 md:grid-cols-2">${experienceCards}</div>
     </section>
 
-    <section id="formation" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="formation-heading" data-aos="fade-up">
+    <section id="formation" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="formation-heading">
       ${sectionHeading('formation', cv.ui.educationHeading)}
       <div class="grid gap-4 md:grid-cols-2">${educationCards}</div>
     </section>
 
-    <section id="competences" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="competences-heading" data-aos="fade-up">
+    <section id="competences" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="competences-heading">
       ${sectionHeading('competences', cv.ui.skillsHeading)}
       <ul class="grid gap-3 sm:grid-cols-2">${skillCards}</ul>
     </section>
 
-    <section id="langues" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="langues-heading" data-aos="fade-up">
+    <section id="langues" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="langues-heading">
       ${sectionHeading('langues', cv.ui.languagesHeading)}
       <ul class="max-w-2xl rounded-2xl border border-slate-200 bg-white px-5 shadow-sm sm:px-7">${languageCards}</ul>
     </section>
 
-    <section id="projets" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="projets-heading" data-aos="fade-up">
+    <section id="projets" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="projets-heading">
       ${sectionHeading('projets', cv.ui.projectsHeading)}
       <div class="grid gap-4 sm:grid-cols-2">${projectCards}</div>
     </section>
 
-    <section id="contact" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="contact-heading" data-aos="fade-up">
+    <section id="contact" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="contact-heading">
       ${sectionHeading('contact', cv.ui.contactHeading)}
       <div class="rounded-2xl bg-slate-100 p-6 sm:p-8">
         <p class="text-lg font-medium text-slate-900">${escapeHtml(cv.ui.contactMessage)}</p>
@@ -178,9 +176,3 @@ app.innerHTML = `
 `
 
 document.querySelector('#print-cv').addEventListener('click', () => window.print())
-
-AOS.init({
-  duration: 650,
-  once: true,
-  disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-})
