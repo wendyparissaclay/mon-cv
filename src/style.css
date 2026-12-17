@@ -45,12 +45,180 @@
   --color-background: #faf8f5;
 }
 
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --color-background: #0f172a;
+  color-scheme: dark;
+}
+
 #accueil {
   background-image:
     linear-gradient(90deg, rgb(75 54 33 / 92%) 0%, rgb(75 54 33 / 82%) 54%, rgb(75 54 33 / 62%) 100%),
     url("/vinyl-paris.svg");
   background-position: center, right center;
   background-size: cover;
+}
+
+#share-qr summary::-webkit-details-marker {
+  display: none;
+}
+
+.qr-panel {
+  border-color: #cbd5e1;
+  background: #fff;
+  color: #0f172a;
+}
+
+.qr-square {
+  display: grid;
+  width: 160px;
+  height: 160px;
+  place-items: center;
+  border: 1px solid #cbd5e1;
+  border-radius: 0.75rem;
+  padding: 0.5rem;
+  background: #fff;
+}
+
+.qr-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.qr-message,
+.qr-description {
+  max-width: 24ch;
+  color: #334155;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.qr-error {
+  color: #991b1b;
+}
+
+@media screen {
+  :root[data-theme="dark"] body {
+    color: #f8fafc;
+  }
+
+  :root[data-theme="dark"] header {
+    border-color: #334155;
+    background-color: rgb(15 23 42 / 96%);
+  }
+
+  :root[data-theme="dark"] header nav {
+    border-color: #334155;
+  }
+
+  :root[data-theme="dark"] header a > .bg-primary {
+    background-color: #fda4af;
+    color: #4b3621;
+  }
+
+  :root[data-theme="dark"] nav a {
+    color: #cbd5e1;
+  }
+
+  :root[data-theme="dark"] nav a:hover {
+    background-color: #3b2633;
+    color: #fecdd3;
+  }
+
+  :root[data-theme="dark"] #print-cv,
+  :root[data-theme="dark"] #theme-toggle {
+    border-color: #475569;
+    background-color: #1e293b;
+    color: #f8fafc;
+  }
+
+  :root[data-theme="dark"] #print-cv:hover,
+  :root[data-theme="dark"] #theme-toggle:hover {
+    background-color: #334155;
+  }
+
+  :root[data-theme="dark"] main > section:not(#accueil) {
+    border-color: #334155;
+  }
+
+  :root[data-theme="dark"] #experiences article,
+  :root[data-theme="dark"] #formation article,
+  :root[data-theme="dark"] #competences li,
+  :root[data-theme="dark"] #langues ul,
+  :root[data-theme="dark"] #projets article,
+  :root[data-theme="dark"] #projets > div > p {
+    border-color: #475569;
+    background-color: #1e293b;
+  }
+
+  :root[data-theme="dark"] #contact > div {
+    background-color: #1e293b;
+  }
+
+  :root[data-theme="dark"] .text-slate-950,
+  :root[data-theme="dark"] .text-slate-900 {
+    color: #f8fafc;
+  }
+
+  :root[data-theme="dark"] .text-slate-800,
+  :root[data-theme="dark"] .text-slate-700,
+  :root[data-theme="dark"] .text-slate-600 {
+    color: #cbd5e1;
+  }
+
+  :root[data-theme="dark"] .text-accent {
+    color: #fda4af;
+  }
+
+  :root[data-theme="dark"] .border-slate-100,
+  :root[data-theme="dark"] .border-slate-200 {
+    border-color: #334155;
+  }
+
+  :root[data-theme="dark"] .border-slate-300 {
+    border-color: #475569;
+  }
+
+  :root[data-theme="dark"] .bg-slate-100 {
+    background-color: #1e293b;
+  }
+
+  :root[data-theme="dark"] .bg-slate-200 {
+    background-color: #475569;
+  }
+
+  :root[data-theme="dark"] #reading-progress > span {
+    background-color: #fda4af;
+  }
+
+  :root[data-theme="dark"] .qr-panel {
+    border-color: #cbd5e1;
+    background: #fff;
+    color: #0f172a;
+  }
+
+  :root[data-theme="dark"] .qr-description,
+  :root[data-theme="dark"] .qr-message {
+    color: #334155;
+  }
+
+  :root[data-theme="dark"] .qr-error {
+    color: #991b1b;
+  }
+
+  :root[data-theme="dark"] #accueil a:first-child:hover {
+    background-color: #faf8f5;
+    color: #4b3621;
+  }
+
+  :root[data-theme="dark"] :focus-visible {
+    outline-color: #fda4af;
+  }
 }
 
 #reading-progress > span {
@@ -75,10 +243,20 @@
 }
 
 @media print {
+  :root,
+  :root[data-theme="dark"] {
+    --color-background: #faf8f5;
+    color-scheme: light;
+  }
+
   body {
     background: white !important;
     color: #0f172a !important;
     font-size: 10pt;
+  }
+
+  #share-qr {
+    display: none !important;
   }
 
   main {

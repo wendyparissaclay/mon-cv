@@ -3,7 +3,9 @@ import {
   ArrowRight,
   BriefcaseBusiness,
   CalendarDays,
+  Check,
   ChartNoAxesCombined,
+  Copy,
   createIcons,
   ExternalLink,
   FolderKanban,
@@ -13,8 +15,12 @@ import {
   Link,
   Mail,
   MapPin,
+  Moon,
   Printer,
+  QrCode,
+  Sun,
   UserRound,
+  X,
 } from 'lucide'
 
 const dataElement = document.querySelector('#cv-data')
@@ -25,6 +31,31 @@ if (!dataElement || !app) {
 }
 
 const cv = JSON.parse(dataElement.textContent)
+
+const themeStorageKey = 'wendy-cv-theme'
+const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
+let savedTheme = null
+let themeStorageIssue = false
+
+try {
+  savedTheme = window.localStorage.getItem(themeStorageKey)
+} catch (error) {
+  themeStorageIssue = true
+  console.error('Impossible de lire la préférence de thème enregistrée.', error)
+}
+
+let hasSavedTheme = savedTheme === 'light' || savedTheme === 'dark'
+let currentTheme = hasSavedTheme ? savedTheme : systemTheme.matches ? 'dark' : 'light'
+
+const applyTheme = (theme) => {
+  document.documentElement.dataset.theme = theme
+  document.querySelector('meta[name="theme-color"]')?.setAttribute(
+    'content',
+    theme === 'dark' ? '#0f172a' : '#faf8f5',
+  )
+}
+
+applyTheme(currentTheme)
 
 document.title = cv.pageTitle
 document.querySelector('meta[name="description"]')?.setAttribute('content', cv.metaDescription)
@@ -37,6 +68,59 @@ const escapeHtml = (value) =>
     '"': '&quot;',
     "'": '&#39;',
   })[character])
+
+const lucideIcons = {
+  ArrowRight,
+  BriefcaseBusiness,
+  CalendarDays,
+  Check,
+  ChartNoAxesCombined,
+  Copy,
+  ExternalLink,
+  FolderKanban,
+  GraduationCap,
+  House,
+  Languages,
+  Link,
+  Mail,
+  MapPin,
+  Moon,
+  Printer,
+  QrCode,
+  Sun,
+  UserRound,
+  X,
+}
+
+const replaceButtonIcon = (button, name, sizeClass) => {
+  const placeholder = document.createElement('i')
+  placeholder.setAttribute('data-lucide', name)
+  placeholder.setAttribute('aria-hidden', 'true')
+  placeholder.className = sizeClass
+
+  const currentIcon = button.querySelector('svg.lucide')
+  if (currentIcon) currentIcon.replaceWith(placeholder)
+  else button.prepend(placeholder)
+
+  createIcons({ icons: lucideIcons, root: button })
+}
+
+const getShareUrl = () => {
+  const href = window.location.href
+
+  try {
+    const url = new URL(href)
+    url.hash = ''
+    return url.href
+  } catch (error) {
+    const fallback = href.split('#', 1)[0]
+    if (fallback) {
+      console.warn('Impossible de normaliser l’URL du CV, utilisation de l’adresse brute.', error)
+      return fallback
+    }
+    throw error
+  }
+}
 
 const photo = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(cv.identity.photo || '')
   ? `<img class="size-28 shrink-0 rounded-2xl border-2 border-white/40 object-cover shadow-xl sm:size-36" src="${escapeHtml(cv.identity.photo)}" alt="${escapeHtml(cv.identity.name)}" />`
@@ -124,6 +208,8 @@ const contactLinks = [
   return `<a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 py-2 font-medium text-white transition-colors hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noreferrer"' : ''}><i data-lucide="${icon}" class="size-4 shrink-0" aria-hidden="true"></i>${escapeHtml(link.label)}</a>`
 }).join('')
 
+const themeActionText = currentTheme === 'dark' ? cv.ui.switchToLight : cv.ui.switchToDark
+
 app.innerHTML = `
   <div id="reading-progress" class="pointer-events-none fixed inset-x-0 top-0 z-[60] h-1 bg-slate-200 print:hidden" aria-hidden="true">
     <span class="block h-full w-full bg-accent"></span>
@@ -135,7 +221,10 @@ app.innerHTML = `
         <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-sm font-bold text-white" aria-hidden="true">${escapeHtml(cv.identity.initials)}</span>
         <span class="truncate text-sm font-semibold text-slate-950 sm:text-base">${escapeHtml(cv.identity.name)}</span>
       </a>
-      <button id="print-cv" class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" type="button"><i data-lucide="printer" class="size-4 shrink-0" aria-hidden="true"></i>${escapeHtml(cv.ui.printButton)}</button>
+      <div class="flex shrink-0 items-center gap-2">
+        <button id="theme-toggle" class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-2 text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-3" type="button" aria-label="${escapeHtml(themeActionText)}" aria-pressed="${currentTheme === 'dark'}" title="${escapeHtml(themeActionText)}"><i data-lucide="${currentTheme === 'dark' ? 'sun' : 'moon'}" class="size-5" aria-hidden="true"></i><span class="hidden text-sm font-semibold sm:inline" data-theme-visible>${escapeHtml(currentTheme === 'dark' ? cv.ui.themeLightLabel : cv.ui.themeDarkLabel)}</span></button>
+        <button id="print-cv" class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" type="button"><i data-lucide="printer" class="size-4 shrink-0" aria-hidden="true"></i>${escapeHtml(cv.ui.printButton)}</button>
+      </div>
     </div>
     <nav class="border-t border-slate-100" aria-label="${escapeHtml(cv.ui.navigationLabel)}">
       <ul class="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-3 py-2 sm:justify-center sm:px-6 lg:px-8">
@@ -164,7 +253,16 @@ app.innerHTML = `
         <div class="mt-7 flex flex-wrap gap-3" data-hero-actions>
           <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-5 py-2 font-semibold text-primary transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#experiences"><i data-lucide="arrow-right" class="size-4 shrink-0" aria-hidden="true"></i>${escapeHtml(cv.ui.introLink)}</a>
           <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/50 px-5 py-2 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#contact"><i data-lucide="mail" class="size-4 shrink-0" aria-hidden="true"></i>${escapeHtml(cv.ui.contactLink)}</a>
+          <button id="copy-link" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/50 bg-white/10 px-5 py-2 font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white print:hidden" type="button"><i data-lucide="copy" class="size-4 shrink-0" aria-hidden="true"></i><span id="copy-link-label" aria-live="polite">${escapeHtml(cv.ui.copyLinkButton)}</span></button>
         </div>
+        <details id="share-qr" class="mt-3 w-fit print:hidden">
+          <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-white/50 bg-white/10 px-4 py-2 font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"><i data-lucide="qr-code" class="size-4 shrink-0" aria-hidden="true"></i><span data-qr-label>${escapeHtml(cv.ui.qrCodeOpen)}</span></summary>
+          <div class="qr-panel mt-3 flex w-fit max-w-full flex-col items-center gap-2 rounded-2xl border p-3 shadow-lg">
+            <div id="qr-code" class="qr-square"><span id="qr-message" class="qr-message">${escapeHtml(cv.ui.qrCodeLoading)}</span></div>
+            <p class="qr-description">${escapeHtml(cv.ui.qrCodeDescription)}</p>
+            <span id="qr-status" class="sr-only" role="status" aria-live="polite"></span>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -215,28 +313,189 @@ app.innerHTML = `
   <footer class="border-t border-slate-200 bg-white px-4 py-6 text-center text-sm text-slate-600">
     <p>${escapeHtml(cv.identity.name)} · ${escapeHtml(cv.ui.footer)} · <a class="font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="./mentions-legales.html">${escapeHtml(cv.ui.legalLink)}</a></p>
   </footer>
+  <div id="action-status" class="pointer-events-none fixed bottom-4 left-4 right-4 z-[70] mx-auto hidden w-fit max-w-lg rounded-xl bg-slate-900 px-4 py-3 text-center text-sm font-medium text-white shadow-lg print:hidden" role="status" aria-live="polite"></div>
 `
 
-createIcons({
-  icons: {
-    ArrowRight,
-    BriefcaseBusiness,
-    CalendarDays,
-    ChartNoAxesCombined,
-    ExternalLink,
-    FolderKanban,
-    GraduationCap,
-    House,
-    Languages,
-    Link,
-    Mail,
-    MapPin,
-    Printer,
-    UserRound,
-  },
+createIcons({ icons: lucideIcons })
+
+const actionStatus = document.querySelector('#action-status')
+let actionStatusTimer = 0
+
+const showActionFeedback = (message) => {
+  actionStatus.textContent = message
+  actionStatus.classList.remove('hidden')
+  window.clearTimeout(actionStatusTimer)
+  actionStatusTimer = window.setTimeout(() => actionStatus.classList.add('hidden'), 4000)
+}
+
+const updateThemeButton = () => {
+  const button = document.querySelector('#theme-toggle')
+  const actionText = currentTheme === 'dark' ? cv.ui.switchToLight : cv.ui.switchToDark
+  const visibleText = currentTheme === 'dark' ? cv.ui.themeLightLabel : cv.ui.themeDarkLabel
+  button.setAttribute('aria-label', actionText)
+  button.setAttribute('aria-pressed', String(currentTheme === 'dark'))
+  button.title = actionText
+  button.querySelector('[data-theme-visible]').textContent = visibleText
+  replaceButtonIcon(button, currentTheme === 'dark' ? 'sun' : 'moon', 'size-5')
+}
+
+const setTheme = (theme, persist = false) => {
+  currentTheme = theme
+  applyTheme(theme)
+  updateThemeButton()
+
+  if (!persist) return
+
+  hasSavedTheme = true
+  try {
+    window.localStorage.setItem(themeStorageKey, theme)
+    themeStorageIssue = false
+  } catch (error) {
+    themeStorageIssue = true
+    console.error('Impossible d’enregistrer la préférence de thème.', error)
+    showActionFeedback(cv.ui.themeSaveError)
+  }
+}
+
+document.querySelector('#theme-toggle').addEventListener('click', () => {
+  setTheme(currentTheme === 'dark' ? 'light' : 'dark', true)
 })
 
+systemTheme.addEventListener('change', (event) => {
+  if (!hasSavedTheme) setTheme(event.matches ? 'dark' : 'light')
+})
+
+if (themeStorageIssue) showActionFeedback(cv.ui.themeSaveError)
+
 document.querySelector('#print-cv').addEventListener('click', () => window.print())
+
+const copyTextToClipboard = async (text) => {
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text)
+      return
+    } catch (error) {
+      console.warn('La copie via Clipboard API a échoué, essai de la méthode de secours.', error)
+    }
+  }
+
+  const input = document.createElement('textarea')
+  input.value = text
+  input.setAttribute('readonly', '')
+  input.style.position = 'fixed'
+  input.style.top = '0'
+  input.style.left = '-9999px'
+  document.body.append(input)
+
+  let copied = false
+  try {
+    input.select()
+    copied = document.execCommand('copy')
+  } finally {
+    input.remove()
+  }
+
+  if (!copied) throw new Error('Le navigateur a refusé la copie du lien.')
+}
+
+const copyButton = document.querySelector('#copy-link')
+const copyButtonLabel = document.querySelector('#copy-link-label')
+let copyResetTimer = 0
+
+copyButton.addEventListener('click', async () => {
+  try {
+    await copyTextToClipboard(getShareUrl())
+    copyButtonLabel.textContent = cv.ui.copyLinkSuccess
+    replaceButtonIcon(copyButton, 'check', 'size-4 shrink-0')
+  } catch (error) {
+    console.error('Impossible de copier le lien du CV.', error)
+    copyButtonLabel.textContent = cv.ui.copyLinkError
+    replaceButtonIcon(copyButton, 'x', 'size-4 shrink-0')
+    showActionFeedback(cv.ui.copyLinkErrorMessage)
+  }
+
+  window.clearTimeout(copyResetTimer)
+  copyResetTimer = window.setTimeout(() => {
+    copyButtonLabel.textContent = cv.ui.copyLinkButton
+    replaceButtonIcon(copyButton, 'copy', 'size-4 shrink-0')
+  }, 2200)
+})
+
+const qrDisclosure = document.querySelector('#share-qr')
+const qrCode = document.querySelector('#qr-code')
+const qrMessage = document.querySelector('#qr-message')
+const qrStatus = document.querySelector('#qr-status')
+let generatedQrUrl = ''
+let qrGenerationId = 0
+
+const renderQrCode = (qr) => {
+  const namespace = 'http://www.w3.org/2000/svg'
+  const moduleCount = qr.getModuleCount()
+  const quietZone = 4
+  const dimension = moduleCount + quietZone * 2
+  const svg = document.createElementNS(namespace, 'svg')
+  svg.setAttribute('class', 'qr-svg')
+  svg.setAttribute('viewBox', `0 0 ${dimension} ${dimension}`)
+  svg.setAttribute('role', 'img')
+  svg.setAttribute('aria-label', cv.ui.qrCodeDescription)
+  svg.setAttribute('focusable', 'false')
+  svg.setAttribute('shape-rendering', 'crispEdges')
+
+  const background = document.createElementNS(namespace, 'rect')
+  background.setAttribute('width', String(dimension))
+  background.setAttribute('height', String(dimension))
+  background.setAttribute('fill', '#ffffff')
+  svg.append(background)
+
+  const modules = []
+  for (let row = 0; row < moduleCount; row += 1) {
+    for (let column = 0; column < moduleCount; column += 1) {
+      if (qr.isDark(row, column)) {
+        modules.push(`M${column + quietZone} ${row + quietZone}h1v1h-1z`)
+      }
+    }
+  }
+
+  const foreground = document.createElementNS(namespace, 'path')
+  foreground.setAttribute('d', modules.join(''))
+  foreground.setAttribute('fill', '#0f172a')
+  svg.append(foreground)
+  qrCode.replaceChildren(svg)
+}
+
+qrDisclosure.addEventListener('toggle', async () => {
+  const requestId = ++qrGenerationId
+  const qrLabel = qrDisclosure.querySelector('[data-qr-label]')
+  qrLabel.textContent = qrDisclosure.open ? cv.ui.qrCodeClose : cv.ui.qrCodeOpen
+  if (!qrDisclosure.open) return
+
+  try {
+    const url = getShareUrl()
+    if (url === generatedQrUrl && qrCode.querySelector('svg')) return
+
+    qrMessage.textContent = cv.ui.qrCodeLoading
+    qrMessage.classList.remove('qr-error')
+    qrCode.replaceChildren(qrMessage)
+    qrStatus.textContent = cv.ui.qrCodeLoading
+
+    const { default: createQrCode } = await import('qrcode-generator')
+    if (!qrDisclosure.open || requestId !== qrGenerationId) return
+
+    const qr = createQrCode(0, 'M')
+    qr.addData(url, 'Byte')
+    qr.make()
+    renderQrCode(qr)
+    generatedQrUrl = url
+    qrStatus.textContent = cv.ui.qrCodeReady
+  } catch (error) {
+    if (!qrDisclosure.open || requestId !== qrGenerationId) return
+    console.error('Impossible de générer le QR code du CV.', error)
+    qrMessage.textContent = cv.ui.qrCodeError
+    qrMessage.classList.add('qr-error')
+    qrCode.replaceChildren(qrMessage)
+    qrStatus.textContent = cv.ui.qrCodeError
+  }
+})
 
 const setupAnimations = async () => {
   const [{ gsap }, { ScrollTrigger }] = await Promise.all([
@@ -276,7 +535,7 @@ const setupAnimations = async () => {
       const heroTargets = [
         document.querySelector('[data-hero-heading]'),
         document.querySelector('[data-hero-subtitle]'),
-        ...document.querySelectorAll('[data-hero-actions] > a'),
+        ...document.querySelectorAll('[data-hero-actions] > a, [data-hero-actions] > button'),
       ].filter(Boolean)
 
       gsap.from(heroTargets, {
