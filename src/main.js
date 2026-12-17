@@ -35,7 +35,7 @@ const sectionHeading = (id, title) =>
   `<h2 id="${id}-heading" class="mb-7 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">${escapeHtml(title)}</h2>`
 
 const experienceCards = cv.experiences.map((experience) => `
-  <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+  <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" data-reveal-item>
     <div class="mb-4 h-1 w-12 rounded-full bg-accent" aria-hidden="true"></div>
     <h3 class="text-lg font-semibold text-slate-950">${escapeHtml(experience.role)}</h3>
     <p class="mt-1 font-medium text-accent">${escapeHtml(experience.organization)}</p>
@@ -44,7 +44,7 @@ const experienceCards = cv.experiences.map((experience) => `
 `).join('')
 
 const educationCards = cv.education.map((item) => `
-  <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+  <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" data-reveal-item>
     <h3 class="text-lg font-semibold text-slate-950">${escapeHtml(item.degree)}</h3>
     <p class="mt-2 leading-7 text-slate-700">${escapeHtml(item.institution)}</p>
   </article>
@@ -66,12 +66,12 @@ const languageCards = cv.languages.map((language) => `
 
 const projectCards = cv.projects.length
   ? cv.projects.map((project) => `
-    <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+    <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" data-reveal-item>
       <h3 class="font-semibold text-slate-950">${escapeHtml(project.name)}</h3>
       <p class="mt-3 leading-7 text-slate-700">${escapeHtml(project.description)}</p>
     </article>
   `).join('')
-  : `<p class="rounded-2xl border border-dashed border-slate-300 bg-white p-6 leading-7 text-slate-700">${escapeHtml(cv.ui.emptyProjects)}</p>`
+  : `<p class="rounded-2xl border border-dashed border-slate-300 bg-white p-6 leading-7 text-slate-700" data-reveal-item>${escapeHtml(cv.ui.emptyProjects)}</p>`
 
 const contactLinks = [
   ...(cv.contact.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cv.contact.email)
@@ -86,6 +86,9 @@ const contactLinks = [
 }).join('')
 
 app.innerHTML = `
+  <div id="reading-progress" class="pointer-events-none fixed inset-x-0 top-0 z-[60] h-1 bg-slate-200 print:hidden" aria-hidden="true">
+    <span class="block h-full w-full bg-accent"></span>
+  </div>
   <a class="sr-only fixed left-4 top-4 z-50 rounded-lg bg-white px-4 py-3 font-semibold text-slate-950 shadow-lg focus:not-sr-only focus:outline-2 focus:outline-offset-2 focus:outline-accent" href="#main">${escapeHtml(cv.ui.skipLink)}</a>
   <header class="fixed inset-x-0 top-0 z-40 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur print:hidden">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
@@ -112,14 +115,14 @@ app.innerHTML = `
       ${photo}
       <div class="min-w-0">
         <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-200">${escapeHtml(cv.ui.introLabel)}</p>
-        <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">${escapeHtml(cv.identity.name)}</h1>
-        <p class="mt-3 text-xl font-medium text-slate-100 sm:text-2xl">${escapeHtml(cv.identity.title)}</p>
+        <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl" data-hero-heading>${escapeHtml(cv.identity.name)}</h1>
+        <p class="mt-3 text-xl font-medium text-slate-100 sm:text-2xl" data-hero-subtitle>${escapeHtml(cv.identity.title)}</p>
         <p class="mt-4 max-w-3xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">${escapeHtml(cv.identity.tagline)}</p>
         <ul class="mt-5 flex flex-wrap gap-2" aria-label="${escapeHtml(cv.ui.availabilityLabel)}">
           <li class="rounded-full border border-white/40 bg-black/15 px-4 py-2 text-sm leading-5 text-white"><span class="font-semibold">${escapeHtml(cv.ui.availabilityLabel)} :</span> ${escapeHtml(cv.identity.availability.from)}</li>
           <li class="rounded-full border border-white/40 bg-black/15 px-4 py-2 text-sm leading-5 text-white"><span class="font-semibold">${escapeHtml(cv.ui.mobilityLabel)} :</span> ${escapeHtml(cv.identity.availability.mobility)}</li>
         </ul>
-        <div class="mt-7 flex flex-wrap gap-3">
+        <div class="mt-7 flex flex-wrap gap-3" data-hero-actions>
           <a class="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-5 py-2 font-semibold text-primary transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#experiences">${escapeHtml(cv.ui.introLink)}</a>
           <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-white/50 px-5 py-2 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#contact">${escapeHtml(cv.ui.contactLink)}</a>
         </div>
@@ -128,9 +131,9 @@ app.innerHTML = `
 
     <section id="profil" class="scroll-mt-36 py-14 sm:py-16" aria-labelledby="profil-heading">
       ${sectionHeading('profil', cv.ui.profileHeading)}
-      <p class="max-w-4xl text-lg leading-8 text-slate-700">${escapeHtml(cv.profile)}</p>
+      <p class="max-w-4xl text-lg leading-8 text-slate-700" data-reveal-item>${escapeHtml(cv.profile)}</p>
       <ul class="mt-6 flex flex-wrap gap-2" aria-label="${escapeHtml(cv.ui.profileHeading)}">
-        ${cv.qualities.map((quality) => `<li class="rounded-full border border-accent/30 bg-accent/5 px-4 py-2 text-sm font-medium text-accent">${escapeHtml(quality)}</li>`).join('')}
+        ${cv.qualities.map((quality) => `<li class="rounded-full border border-accent/30 bg-accent/5 px-4 py-2 text-sm font-medium text-accent" data-reveal-item>${escapeHtml(quality)}</li>`).join('')}
       </ul>
     </section>
 
@@ -176,3 +179,84 @@ app.innerHTML = `
 `
 
 document.querySelector('#print-cv').addEventListener('click', () => window.print())
+
+const setupAnimations = async () => {
+  const [{ gsap }, { ScrollTrigger }] = await Promise.all([
+    import('gsap'),
+    import('gsap/ScrollTrigger'),
+  ])
+
+  gsap.registerPlugin(ScrollTrigger)
+
+  const motion = gsap.matchMedia()
+  motion.add(
+    {
+      reduceMotion: '(prefers-reduced-motion: reduce)',
+      allowMotion: '(prefers-reduced-motion: no-preference)',
+    },
+    ({ conditions }) => {
+      const progressFill = document.querySelector('#reading-progress > span')
+      const updateProgress = (progress) => {
+        const clampedProgress = Math.min(1, Math.max(0, progress))
+        progressFill.style.transform = `scaleX(${clampedProgress})`
+      }
+
+      ScrollTrigger.create({
+        trigger: document.documentElement,
+        start: 0,
+        end: 'max',
+        onUpdate: ({ progress }) => updateProgress(progress),
+      })
+      updateProgress(
+        ScrollTrigger.maxScroll(window)
+          ? window.scrollY / ScrollTrigger.maxScroll(window)
+          : 0,
+      )
+
+      if (!conditions.allowMotion || conditions.reduceMotion) return
+
+      const heroTargets = [
+        document.querySelector('[data-hero-heading]'),
+        document.querySelector('[data-hero-subtitle]'),
+        ...document.querySelectorAll('[data-hero-actions] > a'),
+      ].filter(Boolean)
+
+      gsap.from(heroTargets, {
+        autoAlpha: 0,
+        y: 12,
+        duration: 0.5,
+        stagger: 0.1,
+        ease: 'power2.out',
+        clearProps: 'opacity,visibility,transform',
+      })
+
+      document.querySelectorAll('#profil, #experiences, #formation, #projets').forEach((section) => {
+        const targets = section.querySelectorAll('[data-reveal-item]')
+        if (!targets.length) return
+
+        gsap.fromTo(
+          targets,
+          { autoAlpha: 0, y: 12 },
+          {
+            autoAlpha: 1,
+            y: 0,
+            duration: 0.45,
+            stagger: 0.08,
+            ease: 'power2.out',
+            immediateRender: false,
+            clearProps: 'opacity,visibility,transform',
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 82%',
+              once: true,
+            },
+          },
+        )
+      })
+    },
+  )
+}
+
+setupAnimations().catch((error) => {
+  console.error('Impossible d’initialiser les animations du CV.', error)
+})
