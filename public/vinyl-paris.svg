@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="wall" x1="120" y1="0" x2="1500" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6a4d39"/>
+      <stop offset=".55" stop-color="#493526"/>
+      <stop offset="1" stop-color="#291f19"/>
+    </linearGradient>
+    <linearGradient id="record" x1="850" y1="85" x2="1430" y2="690" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#704353"/>
+      <stop offset=".5" stop-color="#321f29"/>
+      <stop offset="1" stop-color="#160f13"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="987" y1="178" x2="1298" y2="514" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c5a17d"/>
+      <stop offset="1" stop-color="#795b4b"/>
+    </linearGradient>
+    <linearGradient id="vinylTwo" x1="1330" y1="35" x2="1570" y2="405" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#70534a"/>
+      <stop offset="1" stop-color="#281e1c"/>
+    </linearGradient>
+    <pattern id="grooves" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="4.25" stroke="#f4e7d2" stroke-opacity=".14"/>
+    </pattern>
+    <filter id="shadow" x="735" y="-25" width="910" height="835" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="25"/>
+    </filter>
+  </defs>
+  <path fill="url(#wall)" d="M0 0h1600v900H0z"/>
+  <path fill="#f3e7d5" fill-opacity=".08" d="M0 714h1600v186H0z"/>
+  <path fill="#1e1713" fill-opacity=".45" d="M0 745h1600v18H0z"/>
+  <g opacity=".8">
+    <path fill="#d2b798" fill-opacity=".19" d="m835 343 9-9 9 9 29 334h-17l-21-185-22 185h-17l30-334Z"/>
+    <path fill="#d2b798" fill-opacity=".28" d="M804 490h63l-3 13h-57l-3-13Zm-13 107h91l-2 13h-86l-3-13Z"/>
+    <path stroke="#e5d1b6" stroke-opacity=".3" stroke-width="4" d="m812 673 32-324 35 324M817 550h50m-43-54h37m-30-55h25m-19-53h14"/>
+    <path fill="#d2b798" fill-opacity=".13" d="M1050 677V466l44-37 45 37v211h-89Zm89 0V394l48-48 49 48v283h-97Zm97 0V438l43-40 42 40v239h-85Z"/>
+    <path stroke="#e5d1b6" stroke-opacity=".3" stroke-width="8" d="M1110 677V498m77 179V422m78 255V469"/>
+    <path fill="#d2b798" fill-opacity=".13" d="m1256 460 69-124 69 124v217h-138V460Zm121 217V439l57-44 56 44v238h-113Zm102 0V493l62-41 59 41v184h-121Z"/>
+    <path stroke="#e5d1b6" stroke-opacity=".29" stroke-width="7" d="M1325 677V429m126 248V468m143 209V510"/>
+    <path fill="#d2b798" fill-opacity=".15" d="M1424 518v-92l31-31 31 31v92h-62Zm21-123v-39l10-17 11 17v39h-21Z"/>
+    <path stroke="#e5d1b6" stroke-opacity=".3" stroke-width="6" d="M1455 677V446"/>
+    <path fill="#d2b798" fill-opacity=".12" d="M880 677V537l51-52 51 52v140H880Zm92 0V492l50-53 51 53v185H972Z"/>
+    <path stroke="#e5d1b6" stroke-opacity=".26" stroke-width="7" d="M931 677V555m141 122V515"/>
+  </g>
+  <path fill="#fff" fill-opacity=".11" d="M861 0h268v57H861z"/>
+  <path fill="#fff" fill-opacity=".06" d="M886 57h18v151h-18zm63 0h18v151h-18zm63 0h18v151h-18zm63 0h18v151h-18z"/>
+  <ellipse cx="1186" cy="420" fill="#100b0e" fill-opacity=".5" rx="394" ry="385" filter="url(#shadow)"/>
+  <g transform="rotate(-12 1184 393)">
+    <circle cx="1184" cy="393" r="296" fill="url(#record)"/>
+    <circle cx="1184" cy="393" r="296" fill="url(#grooves)"/>
+    <circle cx="1184" cy="393" r="211" stroke="#ebdac5" stroke-opacity=".18" stroke-width="2"/>
+    <circle cx="1184" cy="393" r="194" stroke="#ebdac5" stroke-opacity=".16" stroke-width="2"/>
+    <circle cx="1184" cy="393" r="177" stroke="#ebdac5" stroke-opacity=".15" stroke-width="2"/>
+    <circle cx="1184" cy="393" r="159" stroke="#ebdac5" stroke-opacity=".14" stroke-width="2"/>
+    <circle cx="1184" cy="393" r="143" fill="url(#paper)"/>
+    <circle cx="1184" cy="393" r="128" stroke="#f0ddc4" stroke-opacity=".35" stroke-width="2"/>
+    <path stroke="#412d2c" stroke-opacity=".62" stroke-width="2" d="M1080 365h208m-214 18h220m-217 18h214"/>
+    <circle cx="1184" cy="393" r="10" fill="#38272b"/>
+    <circle cx="1184" cy="393" r="3" fill="#e9d2b2"/>
+  </g>
+  <g transform="rotate(13 1462 111)" opacity=".72">
+    <circle cx="1462" cy="111" r="186" fill="url(#vinylTwo)"/>
+    <circle cx="1462" cy="111" r="186" fill="url(#grooves)"/>
+    <circle cx="1462" cy="111" r="75" fill="#a98670"/>
+    <circle cx="1462" cy="111" r="5" fill="#30201d"/>
+  </g>
+  <g opacity=".52">
+    <path stroke="#d7bb9c" stroke-opacity=".5" stroke-width="4" d="M764 713h785"/>
+    <path fill="#caa37f" fill-opacity=".42" d="M734 730h862v17H734z"/>
+    <path stroke="#ead7c0" stroke-opacity=".3" stroke-width="3" d="M784 749h763"/>
+  </g>
+</svg>

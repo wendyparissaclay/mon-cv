@@ -24,8 +24,8 @@ const escapeHtml = (value) =>
   })[character])
 
 const photo = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(cv.identity.photo || '')
-  ? `<img class="size-24 shrink-0 rounded-2xl border-2 border-white/30 object-cover shadow-lg sm:size-32" src="${escapeHtml(cv.identity.photo)}" alt="${escapeHtml(cv.identity.name)}" />`
-  : ''
+  ? `<img class="size-28 shrink-0 rounded-2xl border-2 border-white/40 object-cover shadow-xl sm:size-36" src="${escapeHtml(cv.identity.photo)}" alt="${escapeHtml(cv.identity.name)}" />`
+  : `<div class="grid size-28 shrink-0 place-items-center rounded-2xl border-2 border-dashed border-white/50 bg-white/10 text-center shadow-xl sm:size-36" role="img" aria-label="${escapeHtml(cv.ui.photoPlaceholder)}"><span><span class="block text-3xl font-semibold">${escapeHtml(cv.identity.initials)}</span><span class="mt-2 block max-w-20 text-xs leading-4 text-slate-100">${escapeHtml(cv.ui.photoPlaceholder)}</span></span></div>`
 
 const safeHref = (value) => {
   if (/^#[\w-]+$/.test(value) || /^mailto:[^\s@]+@[^\s@]+$/.test(value)) return value
@@ -110,17 +110,21 @@ app.innerHTML = `
   </header>
 
   <main id="main" class="mx-auto max-w-6xl px-4 pb-16 pt-36 sm:px-6 sm:pt-32 lg:px-8">
-    <section id="accueil" class="scroll-mt-36 rounded-3xl bg-primary px-6 py-10 text-white sm:px-10 sm:py-14" data-aos="fade-up">
-      <div class="flex items-start justify-between gap-5">
+    <section id="accueil" class="scroll-mt-36 grid items-center gap-6 rounded-3xl bg-primary px-6 py-8 text-white sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-9 sm:px-10 sm:py-12" data-aos="fade-up">
+      ${photo}
+      <div class="min-w-0">
         <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-200">${escapeHtml(cv.ui.introLabel)}</p>
-        ${photo}
-      </div>
-      <h1 class="mt-4 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">${escapeHtml(cv.identity.name)}</h1>
-      <p class="mt-4 text-xl font-medium text-slate-100 sm:text-2xl">${escapeHtml(cv.identity.title)}</p>
-      <p class="mt-5 max-w-3xl text-base leading-7 text-slate-200 sm:text-lg sm:leading-8">${escapeHtml(cv.identity.tagline)}</p>
-      <div class="mt-8 flex flex-wrap gap-3">
-        <a class="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-5 py-2 font-semibold text-primary transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#experiences">${escapeHtml(cv.ui.introLink)}</a>
-        <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-white/40 px-5 py-2 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#contact">${escapeHtml(cv.ui.contactLink)}</a>
+        <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">${escapeHtml(cv.identity.name)}</h1>
+        <p class="mt-3 text-xl font-medium text-slate-100 sm:text-2xl">${escapeHtml(cv.identity.title)}</p>
+        <p class="mt-4 max-w-3xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">${escapeHtml(cv.identity.tagline)}</p>
+        <ul class="mt-5 flex flex-wrap gap-2" aria-label="${escapeHtml(cv.ui.availabilityLabel)}">
+          <li class="rounded-full border border-white/40 bg-black/15 px-4 py-2 text-sm leading-5 text-white"><span class="font-semibold">${escapeHtml(cv.ui.availabilityLabel)} :</span> ${escapeHtml(cv.identity.availability.from)}</li>
+          <li class="rounded-full border border-white/40 bg-black/15 px-4 py-2 text-sm leading-5 text-white"><span class="font-semibold">${escapeHtml(cv.ui.mobilityLabel)} :</span> ${escapeHtml(cv.identity.availability.mobility)}</li>
+        </ul>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a class="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-5 py-2 font-semibold text-primary transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#experiences">${escapeHtml(cv.ui.introLink)}</a>
+          <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-white/50 px-5 py-2 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#contact">${escapeHtml(cv.ui.contactLink)}</a>
+        </div>
       </div>
     </section>
 

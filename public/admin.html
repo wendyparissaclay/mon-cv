@@ -104,12 +104,18 @@
       .preview-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
       .preview-label h2 { margin: 0; }
       .preview { max-height: calc(100vh - 100px); overflow: auto; border: 1px solid #e2e8f0; border-radius: 18px; padding: clamp(18px, 3vw, 32px); background: #fff; box-shadow: 0 12px 35px #0f172a10; }
-      .cv-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; border-radius: 20px; padding: 25px; background: var(--color-primary); color: #fff; }
-      .cv-hero img { width: 94px; height: 112px; flex: 0 0 auto; border: 2px solid #ffffff66; border-radius: 16px; object-fit: cover; }
+      .cv-hero { display: grid; grid-template-columns: 94px minmax(0, 1fr); align-items: center; gap: 18px; border-radius: 20px; padding: 21px; background-color: var(--color-primary); background-image: linear-gradient(90deg, rgb(75 54 33 / 92%) 0%, rgb(75 54 33 / 82%) 54%, rgb(75 54 33 / 62%) 100%), url("./vinyl-paris.svg"); background-position: center, right center; background-size: cover; color: #fff; }
+      .cv-photo { display: grid; width: 94px; aspect-ratio: 1; flex: 0 0 auto; place-items: center; overflow: hidden; border: 2px solid #ffffff80; border-radius: 16px; background: #ffffff19; color: #fff; text-align: center; }
+      .cv-photo img { width: 100%; height: 100%; object-fit: cover; }
+      .cv-photo-placeholder strong { display: block; font-size: 1.5rem; }
+      .cv-photo-placeholder span { display: block; margin-top: 5px; font-size: .68rem; }
+      .cv-hero-copy { min-width: 0; }
       .cv-hero .eyebrow { margin: 0 0 12px; color: var(--color-background); font-size: .75rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
       .cv-hero h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); overflow-wrap: anywhere; }
       .cv-hero .cv-title { margin: 8px 0; color: var(--color-background); font-weight: 650; }
       .cv-hero .cv-tagline { margin: 10px 0 0; color: #e2e8f0; white-space: pre-line; }
+      .cv-availability { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+      .cv-availability span { border: 1px solid #ffffff80; border-radius: 999px; padding: 5px 9px; background: #00000026; color: #fff; font-size: .72rem; line-height: 1.5; }
       .cv-section { margin-top: 23px; }
       .cv-section h2 { padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
       .cv-entry { margin: 12px 0; border: 1px solid #e2e8f0; border-radius: 12px; padding: 13px; }
@@ -131,7 +137,8 @@
         .fields { grid-template-columns: minmax(0, 1fr); }
         .field.full { grid-column: auto; }
         .panel { padding: 17px; }
-        .cv-hero { padding: 18px; }
+        .cv-hero { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; padding: 15px; }
+        .cv-photo { width: 76px; }
       }
     </style>
   </head>
@@ -208,6 +215,9 @@
           }
           if (typeof value.profile !== 'string') throw new Error('Le texte du profil est manquant.')
           value.identity.photo = typeof value.identity.photo === 'string' ? value.identity.photo : ''
+          value.identity.availability = value.identity.availability && typeof value.identity.availability === 'object'
+            ? value.identity.availability
+            : { from: '', mobility: '' }
           return value
         }
 
@@ -321,6 +331,8 @@
             makeField('Titre recherché', cv.identity.title, 'identity.title'),
             makeField('Initiales affichées sans photo', cv.identity.initials || '', 'identity.initials'),
             makeField('Phrase d’accroche', cv.identity.tagline || '', 'identity.tagline'),
+            makeField('Disponible dès', cv.identity.availability.from || '', 'identity.availability.from'),
+            makeField('Mobilité', cv.identity.availability.mobility || '', 'identity.availability.mobility'),
           )
           identity.append(identityFields)
           const photoRow = document.createElement('div')
@@ -414,18 +426,35 @@
           preview.replaceChildren()
           const hero = document.createElement('header')
           hero.className = 'cv-hero'
-          const intro = document.createElement('div')
-          addText(intro, 'p', cv.ui.introLabel || 'CV', 'eyebrow')
-          addText(intro, 'h1', cv.identity.name)
-          addText(intro, 'p', cv.identity.title, 'cv-title')
-          addText(intro, 'p', cv.identity.tagline, 'cv-tagline')
-          hero.append(intro)
+          const photoSlot = document.createElement('div')
+          photoSlot.className = 'cv-photo'
           if (isSafePhoto(cv.identity.photo)) {
             const image = document.createElement('img')
             image.src = cv.identity.photo
             image.alt = cv.identity.name
-            hero.append(image)
+            photoSlot.append(image)
+          } else {
+            const placeholder = document.createElement('span')
+            placeholder.className = 'cv-photo-placeholder'
+            addText(placeholder, 'strong', cv.identity.initials || 'CV')
+            addText(placeholder, 'span', cv.ui.photoPlaceholder || 'Photo à ajouter')
+            placeholder.setAttribute('role', 'img')
+            placeholder.setAttribute('aria-label', cv.ui.photoPlaceholder || 'Photo à ajouter')
+            photoSlot.append(placeholder)
           }
+          hero.append(photoSlot)
+          const intro = document.createElement('div')
+          intro.className = 'cv-hero-copy'
+          addText(intro, 'p', cv.ui.introLabel || 'CV', 'eyebrow')
+          addText(intro, 'h1', cv.identity.name)
+          addText(intro, 'p', cv.identity.title, 'cv-title')
+          addText(intro, 'p', cv.identity.tagline, 'cv-tagline')
+          const availability = document.createElement('div')
+          availability.className = 'cv-availability'
+          addText(availability, 'span', (cv.ui.availabilityLabel || 'Disponible dès') + ' : ' + (cv.identity.availability.from || ''))
+          addText(availability, 'span', (cv.ui.mobilityLabel || 'Mobilité') + ' : ' + (cv.identity.availability.mobility || ''))
+          intro.append(availability)
+          hero.append(intro)
           preview.append(hero)
 
           appendSection(preview, cv.ui.profileHeading || 'Profil', (section) => {
