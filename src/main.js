@@ -38,9 +38,9 @@ const sectionHeading = (id, title) =>
 
 const experienceCards = cv.experiences.map((experience) => `
   <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
-    <div class="mb-4 h-1 w-12 rounded-full bg-teal-700" aria-hidden="true"></div>
+    <div class="mb-4 h-1 w-12 rounded-full bg-accent" aria-hidden="true"></div>
     <h3 class="text-lg font-semibold text-slate-950">${escapeHtml(experience.role)}</h3>
-    <p class="mt-1 font-medium text-teal-800">${escapeHtml(experience.organization)}</p>
+    <p class="mt-1 font-medium text-accent">${escapeHtml(experience.organization)}</p>
     <p class="mt-4 leading-7 text-slate-700">${escapeHtml(experience.description)}</p>
   </article>
 `).join('')
@@ -55,7 +55,7 @@ const educationCards = cv.education.map((item) => `
 const skillCards = cv.skills.map((skill) => `
   <li class="flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
     <span class="font-medium text-slate-900">${escapeHtml(skill.name)}</span>
-    <span class="shrink-0 rounded-full bg-teal-50 px-3 py-1 text-sm font-medium text-teal-900">${escapeHtml(skill.level)}</span>
+    <span class="shrink-0 rounded-full bg-accent/5 px-3 py-1 text-sm font-medium text-accent">${escapeHtml(skill.level)}</span>
   </li>
 `).join('')
 
@@ -84,25 +84,25 @@ const contactLinks = [
   const href = safeHref(link.href)
   if (!href) return ''
   const external = /^https?:\/\//i.test(href)
-  return `<a class="inline-flex min-h-11 items-center justify-center rounded-full bg-teal-800 px-5 py-2 font-medium text-white transition-colors hover:bg-teal-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-800" href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noreferrer"' : ''}>${escapeHtml(link.label)}</a>`
+  return `<a class="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-5 py-2 font-medium text-white transition-colors hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noreferrer"' : ''}>${escapeHtml(link.label)}</a>`
 }).join('')
 
 app.innerHTML = `
-  <a class="sr-only fixed left-4 top-4 z-50 rounded-lg bg-white px-4 py-3 font-semibold text-slate-950 shadow-lg focus:not-sr-only focus:outline-2 focus:outline-offset-2 focus:outline-teal-800" href="#main">${escapeHtml(cv.ui.skipLink)}</a>
+  <a class="sr-only fixed left-4 top-4 z-50 rounded-lg bg-white px-4 py-3 font-semibold text-slate-950 shadow-lg focus:not-sr-only focus:outline-2 focus:outline-offset-2 focus:outline-accent" href="#main">${escapeHtml(cv.ui.skipLink)}</a>
   <header class="fixed inset-x-0 top-0 z-40 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur print:hidden">
     <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-      <a class="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-800" href="#accueil">
-        <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-teal-900 text-sm font-bold text-white" aria-hidden="true">${escapeHtml(cv.identity.initials)}</span>
+      <a class="flex min-w-0 items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="#accueil">
+        <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-sm font-bold text-white" aria-hidden="true">${escapeHtml(cv.identity.initials)}</span>
         <span class="truncate text-sm font-semibold text-slate-950 sm:text-base">${escapeHtml(cv.identity.name)}</span>
       </a>
-      <button id="print-cv" class="min-h-11 shrink-0 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800" type="button">${escapeHtml(cv.ui.printButton)}</button>
+      <button id="print-cv" class="min-h-11 shrink-0 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" type="button">${escapeHtml(cv.ui.printButton)}</button>
     </div>
     <nav class="border-t border-slate-100" aria-label="${escapeHtml(cv.ui.navigationLabel)}">
       <ul class="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-3 py-2 sm:justify-center sm:px-6 lg:px-8">
         ${cv.navigation.map((item) => {
           const href = safeHref(item.href)
           return href
-            ? `<li class="shrink-0"><a class="inline-flex min-h-10 items-center rounded-full px-3 text-sm font-medium text-slate-700 transition-colors hover:bg-teal-50 hover:text-teal-950 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-teal-800" href="${escapeHtml(href)}">${escapeHtml(item.label)}</a></li>`
+            ? `<li class="shrink-0"><a class="inline-flex min-h-10 items-center rounded-full px-3 text-sm font-medium text-slate-700 transition-colors hover:bg-accent/5 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent" href="${escapeHtml(href)}">${escapeHtml(item.label)}</a></li>`
             : ''
         }).join('')}
       </ul>
@@ -110,17 +110,17 @@ app.innerHTML = `
   </header>
 
   <main id="main" class="mx-auto max-w-6xl px-4 pb-16 pt-36 sm:px-6 sm:pt-32 lg:px-8">
-    <section id="accueil" class="scroll-mt-36 rounded-3xl bg-teal-950 px-6 py-10 text-white sm:px-10 sm:py-14" data-aos="fade-up">
+    <section id="accueil" class="scroll-mt-36 rounded-3xl bg-primary px-6 py-10 text-white sm:px-10 sm:py-14" data-aos="fade-up">
       <div class="flex items-start justify-between gap-5">
-        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-teal-200">${escapeHtml(cv.ui.introLabel)}</p>
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-200">${escapeHtml(cv.ui.introLabel)}</p>
         ${photo}
       </div>
       <h1 class="mt-4 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">${escapeHtml(cv.identity.name)}</h1>
-      <p class="mt-4 text-xl font-medium text-teal-100 sm:text-2xl">${escapeHtml(cv.identity.title)}</p>
+      <p class="mt-4 text-xl font-medium text-slate-100 sm:text-2xl">${escapeHtml(cv.identity.title)}</p>
       <p class="mt-5 max-w-3xl text-base leading-7 text-slate-200 sm:text-lg sm:leading-8">${escapeHtml(cv.identity.tagline)}</p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a class="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-5 py-2 font-semibold text-teal-950 transition-colors hover:bg-teal-50 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#experiences">${escapeHtml(cv.ui.introLink)}</a>
-        <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-teal-200 px-5 py-2 font-semibold text-white transition-colors hover:bg-teal-900 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#contact">${escapeHtml(cv.ui.contactLink)}</a>
+        <a class="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-5 py-2 font-semibold text-primary transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#experiences">${escapeHtml(cv.ui.introLink)}</a>
+        <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-white/40 px-5 py-2 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#contact">${escapeHtml(cv.ui.contactLink)}</a>
       </div>
     </section>
 
@@ -128,7 +128,7 @@ app.innerHTML = `
       ${sectionHeading('profil', cv.ui.profileHeading)}
       <p class="max-w-4xl text-lg leading-8 text-slate-700">${escapeHtml(cv.profile)}</p>
       <ul class="mt-6 flex flex-wrap gap-2" aria-label="${escapeHtml(cv.ui.profileHeading)}">
-        ${cv.qualities.map((quality) => `<li class="rounded-full border border-teal-200 bg-teal-50 px-4 py-2 text-sm font-medium text-teal-950">${escapeHtml(quality)}</li>`).join('')}
+        ${cv.qualities.map((quality) => `<li class="rounded-full border border-accent/30 bg-accent/5 px-4 py-2 text-sm font-medium text-accent">${escapeHtml(quality)}</li>`).join('')}
       </ul>
     </section>
 
@@ -169,7 +169,7 @@ app.innerHTML = `
   </main>
 
   <footer class="border-t border-slate-200 bg-white px-4 py-6 text-center text-sm text-slate-600">
-    <p>${escapeHtml(cv.identity.name)} · ${escapeHtml(cv.ui.footer)} · <a class="font-medium text-teal-800 underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-800" href="./mentions-legales.html">${escapeHtml(cv.ui.legalLink)}</a></p>
+    <p>${escapeHtml(cv.identity.name)} · ${escapeHtml(cv.ui.footer)} · <a class="font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="./mentions-legales.html">${escapeHtml(cv.ui.legalLink)}</a></p>
   </footer>
 `
 
