@@ -1,0 +1,674 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8fafc" />
+    <title>Administration du CV</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #0f172a;
+        background: #f8fafc;
+        font-synthesis: none;
+        text-rendering: optimizeLegibility;
+      }
+
+      * { box-sizing: border-box; }
+      body { margin: 0; min-width: 320px; }
+      button, input, textarea { font: inherit; }
+      button, .button {
+        display: inline-flex; min-height: 42px; align-items: center; justify-content: center;
+        border: 1px solid #cbd5e1; border-radius: 999px; padding: 9px 16px;
+        background: #fff; color: #0f172a; font-weight: 650; text-decoration: none; cursor: pointer;
+      }
+      button:hover, .button:hover { background: #f1f5f9; }
+      button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible {
+        outline: 3px solid #0f766e; outline-offset: 3px;
+      }
+      button.primary { border-color: #115e59; background: #115e59; color: #fff; }
+      button.primary:hover { background: #134e4a; }
+      button.danger { color: #991b1b; }
+      button.small { min-height: 36px; padding: 6px 12px; font-size: .9rem; }
+      .shell { max-width: 1440px; margin: auto; padding: 28px clamp(16px, 4vw, 56px) 60px; }
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+      .brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+      .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 13px; background: #134e4a; color: #fff; font-weight: 750; }
+      h1 { margin: 0; font-size: clamp(1.55rem, 3vw, 2.2rem); letter-spacing: -.035em; }
+      h2 { margin: 0 0 17px; font-size: 1.25rem; letter-spacing: -.02em; }
+      h3 { margin: 0; font-size: 1rem; }
+      p { line-height: 1.65; }
+      .lead { max-width: 850px; margin: 8px 0 0; color: #475569; }
+      .notice { margin: 20px 0; border: 1px solid #99f6e4; border-radius: 14px; padding: 14px 16px; background: #f0fdfa; color: #134e4a; line-height: 1.6; }
+      .status { min-height: 27px; margin: 8px 0 16px; color: #334155; font-size: .95rem; }
+      .status.error { color: #991b1b; }
+      .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+      .toolbar input[type=file], .photo-input { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+      .columns { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(320px, .92fr); align-items: start; gap: 22px; margin-top: 26px; }
+      .editor { display: grid; gap: 15px; }
+      .panel { min-width: 0; border: 1px solid #e2e8f0; border-radius: 18px; padding: 21px; background: #fff; box-shadow: 0 4px 16px #0f172a08; }
+      .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .field { display: grid; gap: 6px; min-width: 0; }
+      .field.full { grid-column: 1 / -1; }
+      label, .field-label { color: #1e293b; font-size: .92rem; font-weight: 650; }
+      input[type=text], input[type=email], input[type=url], textarea {
+        width: 100%; min-height: 43px; border: 1px solid #cbd5e1; border-radius: 10px;
+        padding: 10px 12px; background: #fff; color: #0f172a;
+      }
+      textarea { min-height: 95px; resize: vertical; line-height: 1.55; }
+      .hint { margin: 0; color: #64748b; font-size: .85rem; line-height: 1.5; }
+      .photo-row { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 15px; }
+      .photo-thumb { width: 76px; height: 76px; border-radius: 14px; object-fit: cover; background: #f1f5f9; }
+      .list { display: grid; gap: 12px; }
+      .list-item { display: grid; gap: 12px; border: 1px solid #e2e8f0; border-radius: 13px; padding: 14px; background: #fcfdff; }
+      .item-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .item-controls { display: flex; flex-wrap: wrap; gap: 6px; }
+      .add-row { margin-top: 12px; }
+      .preview-wrap { position: sticky; top: 16px; }
+      .preview-label { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+      .preview-label h2 { margin: 0; }
+      .preview { max-height: calc(100vh - 100px); overflow: auto; border: 1px solid #e2e8f0; border-radius: 18px; padding: clamp(18px, 3vw, 32px); background: #fff; box-shadow: 0 12px 35px #0f172a10; }
+      .cv-hero { display: flex; align-items: flex-start; justify-content: space-between; gap: 18px; border-radius: 20px; padding: 25px; background: #042f2e; color: #fff; }
+      .cv-hero img { width: 94px; height: 112px; flex: 0 0 auto; border: 2px solid #ffffff66; border-radius: 16px; object-fit: cover; }
+      .cv-hero .eyebrow { margin: 0 0 12px; color: #99f6e4; font-size: .75rem; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; }
+      .cv-hero h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); overflow-wrap: anywhere; }
+      .cv-hero .cv-title { margin: 8px 0; color: #ccfbf1; font-weight: 650; }
+      .cv-hero .cv-tagline { margin: 10px 0 0; color: #e2e8f0; white-space: pre-line; }
+      .cv-section { margin-top: 23px; }
+      .cv-section h2 { padding-bottom: 8px; border-bottom: 1px solid #e2e8f0; }
+      .cv-entry { margin: 12px 0; border: 1px solid #e2e8f0; border-radius: 12px; padding: 13px; }
+      .cv-entry h3 { overflow-wrap: anywhere; }
+      .cv-entry p, .cv-copy { margin: 6px 0 0; color: #475569; white-space: pre-line; overflow-wrap: anywhere; }
+      .cv-tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 12px 0 0; padding: 0; list-style: none; }
+      .cv-tags li { border: 1px solid #99f6e4; border-radius: 999px; padding: 5px 10px; background: #f0fdfa; color: #134e4a; font-size: .88rem; }
+      .cv-empty { color: #64748b; font-style: italic; }
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+      @media (max-width: 900px) {
+        .columns { grid-template-columns: minmax(0, 1fr); }
+        .preview-wrap { position: static; }
+        .preview { max-height: none; }
+      }
+      @media (max-width: 600px) {
+        .shell { padding-top: 18px; }
+        .topbar { align-items: flex-start; }
+        .topbar > .toolbar { justify-content: flex-end; }
+        .fields { grid-template-columns: minmax(0, 1fr); }
+        .field.full { grid-column: auto; }
+        .panel { padding: 17px; }
+        .cv-hero { padding: 18px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="Retour au CV">
+          <span class="brand-mark" aria-hidden="true">CV</span>
+          <h1>Administration du CV</h1>
+        </a>
+        <div class="toolbar">
+          <a class="button" href="./">Voir le CV</a>
+        </div>
+      </header>
+      <p class="lead">Modifiez le contenu, vérifiez l’aperçu, puis téléchargez une sauvegarde ou le fichier <code>index.html</code> prêt à remplacer celui du projet.</p>
+      <p class="notice"><strong>Privé par conception :</strong> les données et le brouillon restent dans ce navigateur. Aucune donnée n’est envoyée à un serveur. Le navigateur ne peut pas remplacer silencieusement le fichier du projet : « Publier » télécharge un nouveau <code>index.html</code> que vous placerez à la racine.</p>
+      <p id="status" class="status" role="status" aria-live="polite">Chargement du CV…</p>
+      <div class="toolbar" aria-label="Sauvegarder et charger les données">
+        <button id="export-json" type="button">Exporter la sauvegarde JSON</button>
+        <button id="import-button" type="button">Importer un CV ou une sauvegarde</button>
+        <input id="import-file" type="file" accept=".html,.htm,.json,text/html,application/json" tabindex="-1" aria-hidden="true" />
+        <button id="publish" class="primary" type="button">Publier — télécharger index.html</button>
+      </div>
+
+      <div class="columns">
+        <form id="editor" class="editor" aria-label="Formulaires du CV"></form>
+        <section class="preview-wrap" aria-labelledby="preview-title">
+          <div class="preview-label">
+            <h2 id="preview-title">Aperçu du CV</h2>
+            <span class="hint">Mis à jour avec le brouillon</span>
+          </div>
+          <div id="preview" class="preview"></div>
+        </section>
+      </div>
+    </main>
+    <script>
+      (() => {
+        'use strict'
+
+        const draftKey = 'wendy-cv-editor-draft-v1'
+        const editor = document.querySelector('#editor')
+        const preview = document.querySelector('#preview')
+        const status = document.querySelector('#status')
+        const importFile = document.querySelector('#import-file')
+        const sections = [
+          { path: 'experiences', title: 'Expériences', fields: [['role', 'Poste'], ['organization', 'Organisation'], ['description', 'Description', 'textarea']] },
+          { path: 'education', title: 'Formation', fields: [['degree', 'Diplôme / formation'], ['institution', 'Établissement']] },
+          { path: 'skills', title: 'Compétences et niveaux', fields: [['name', 'Compétence'], ['level', 'Niveau']] },
+          { path: 'qualities', title: 'Qualités', fields: [['', 'Qualité']] },
+          { path: 'languages', title: 'Langues', fields: [['name', 'Langue'], ['level', 'Niveau']] },
+          { path: 'projects', title: 'Projets', fields: [['name', 'Nom du projet'], ['description', 'Description', 'textarea']] },
+          { path: 'contact.links', title: 'Liens de contact', fields: [['label', 'Libellé'], ['href', 'Adresse du lien']] },
+        ]
+        let cv = null
+        let saveAnnouncementTimer = 0
+
+        function setStatus(message, isError = false) {
+          window.clearTimeout(saveAnnouncementTimer)
+          status.textContent = message
+          status.classList.toggle('error', isError)
+        }
+
+        function validateData(value) {
+          const arrays = ['navigation', 'experiences', 'education', 'skills', 'qualities', 'languages', 'projects']
+          if (!value || typeof value !== 'object' || !value.identity || !value.ui || !value.contact) {
+            throw new Error('Ce fichier ne contient pas les données attendues du CV.')
+          }
+          for (const key of arrays) {
+            if (!Array.isArray(value[key])) throw new Error('La section « ' + key + ' » doit être une liste.')
+          }
+          if (!Array.isArray(value.contact.links)) throw new Error('Les liens de contact doivent être une liste.')
+          if (typeof value.identity.name !== 'string' || typeof value.identity.title !== 'string') {
+            throw new Error('Le nom et le titre du CV sont manquants.')
+          }
+          if (typeof value.profile !== 'string') throw new Error('Le texte du profil est manquant.')
+          value.identity.photo = typeof value.identity.photo === 'string' ? value.identity.photo : ''
+          return value
+        }
+
+        function parseIndex(markup) {
+          const parsed = new DOMParser().parseFromString(markup, 'text/html')
+          const block = parsed.querySelector('#cv-data[type="application/json"]')
+          if (!block) throw new Error('Aucun bloc cv-data n’a été trouvé dans ce fichier HTML.')
+          return validateData(JSON.parse(block.textContent))
+        }
+
+        function makeField(labelText, value, path, multiline = false) {
+          const wrapper = document.createElement('div')
+          wrapper.className = 'field' + (multiline ? ' full' : '')
+          const id = 'field-' + path.replace(/[^a-z0-9_-]/gi, '-')
+          const label = document.createElement('label')
+          label.htmlFor = id
+          label.textContent = labelText
+          const input = document.createElement(multiline ? 'textarea' : 'input')
+          if (!multiline) input.type = 'text'
+          input.id = id
+          input.name = path
+          input.dataset.path = path
+          input.value = typeof value === 'string' ? value : ''
+          wrapper.append(label, input)
+          return wrapper
+        }
+
+        function makePanel(title, description) {
+          const panel = document.createElement('section')
+          panel.className = 'panel'
+          const heading = document.createElement('h2')
+          heading.textContent = title
+          panel.append(heading)
+          if (description) {
+            const hint = document.createElement('p')
+            hint.className = 'hint'
+            hint.textContent = description
+            panel.append(hint)
+          }
+          return panel
+        }
+
+        function addListEditor(panel, schema) {
+          const list = document.createElement('div')
+          list.className = 'list'
+          list.dataset.list = schema.path
+          const items = schema.path.split('.').reduce((value, key) => value[key], cv)
+          items.forEach((item, index) => {
+            const row = document.createElement('div')
+            row.className = 'list-item'
+            const head = document.createElement('div')
+            head.className = 'item-head'
+            const title = document.createElement('h3')
+            title.textContent = 'Élément ' + (index + 1)
+            const controls = document.createElement('div')
+            controls.className = 'item-controls'
+            const up = document.createElement('button')
+            up.type = 'button'
+            up.className = 'small'
+            up.textContent = 'Monter'
+            up.setAttribute('aria-label', 'Monter l’élément ' + (index + 1) + ' de ' + schema.title)
+            up.dataset.action = 'up'
+            const down = document.createElement('button')
+            down.type = 'button'
+            down.className = 'small'
+            down.textContent = 'Descendre'
+            down.setAttribute('aria-label', 'Descendre l’élément ' + (index + 1) + ' de ' + schema.title)
+            down.dataset.action = 'down'
+            const remove = document.createElement('button')
+            remove.type = 'button'
+            remove.className = 'small danger'
+            remove.textContent = 'Supprimer'
+            remove.setAttribute('aria-label', 'Supprimer l’élément ' + (index + 1) + ' de ' + schema.title)
+            remove.dataset.action = 'remove'
+            for (const button of [up, down, remove]) {
+              button.dataset.list = schema.path
+              button.dataset.index = String(index)
+            }
+            controls.append(up, down, remove)
+            head.append(title, controls)
+            row.append(head)
+            for (const [key, label] of schema.fields) {
+              const value = key ? item && item[key] : item
+              const fieldPath = schema.path + '.' + index + (key ? '.' + key : '')
+              row.append(makeField(label, value, fieldPath, schema.fields.length === 1 && schema.fields[0][2] === 'textarea'))
+            }
+            list.append(row)
+          })
+          if (items.length === 0) {
+            const empty = document.createElement('p')
+            empty.className = 'hint'
+            empty.textContent = 'Aucun élément. Vous pouvez en ajouter ci-dessous.'
+            list.append(empty)
+          }
+          const add = document.createElement('button')
+          add.type = 'button'
+          add.className = 'small add-row'
+          add.textContent = 'Ajouter un élément'
+          add.dataset.action = 'add'
+          add.dataset.list = schema.path
+          panel.append(list, add)
+        }
+
+        function renderEditor() {
+          editor.replaceChildren()
+          const identity = makePanel('En-tête', 'Nom, titre et phrase d’accroche affichés en haut du CV.')
+          const identityFields = document.createElement('div')
+          identityFields.className = 'fields'
+          identityFields.append(
+            makeField('Nom complet', cv.identity.name, 'identity.name'),
+            makeField('Titre recherché', cv.identity.title, 'identity.title'),
+            makeField('Initiales affichées sans photo', cv.identity.initials || '', 'identity.initials'),
+            makeField('Phrase d’accroche', cv.identity.tagline || '', 'identity.tagline'),
+          )
+          identity.append(identityFields)
+          const photoRow = document.createElement('div')
+          photoRow.className = 'photo-row'
+          if (isSafePhoto(cv.identity.photo)) {
+            const image = document.createElement('img')
+            image.className = 'photo-thumb'
+            image.src = cv.identity.photo
+            image.alt = 'Photo actuelle du CV'
+            photoRow.append(image)
+          }
+          const photoLabel = document.createElement('button')
+          photoLabel.type = 'button'
+          photoLabel.className = 'button'
+          photoLabel.id = 'choose-photo'
+          photoLabel.textContent = 'Ajouter ou remplacer la photo'
+          const photo = document.createElement('input')
+          photo.type = 'file'
+          photo.id = 'photo-file'
+          photo.className = 'photo-input'
+          photo.tabIndex = -1
+          photo.setAttribute('aria-hidden', 'true')
+          photo.accept = 'image/jpeg,image/png,image/webp'
+          const photoHint = document.createElement('span')
+          photoHint.className = 'hint'
+          photoHint.textContent = 'JPEG, PNG ou WebP. La photo est réduite et intégrée au CV.'
+          photoRow.append(photoLabel, photo, photoHint)
+          if (cv.identity.photo) {
+            const clear = document.createElement('button')
+            clear.type = 'button'
+            clear.className = 'small danger'
+            clear.textContent = 'Retirer la photo'
+            clear.dataset.action = 'clear-photo'
+            photoRow.append(clear)
+          }
+          identity.append(photoRow)
+          editor.append(identity)
+
+          const profile = makePanel('Profil', 'Le texte de présentation sous le titre.')
+          profile.append(makeField('Présentation', cv.profile, 'profile', true))
+          editor.append(profile)
+
+          for (const schema of sections) {
+            const panel = makePanel(schema.title)
+            addListEditor(panel, schema)
+            editor.append(panel)
+          }
+
+          const contact = makePanel('Coordonnées', 'L’adresse e-mail est transformée en lien de contact.')
+          const contactFields = document.createElement('div')
+          contactFields.className = 'fields'
+          contactFields.append(makeField('Adresse e-mail', cv.contact.email || '', 'contact.email'))
+          contact.append(contactFields)
+          editor.append(contact)
+        }
+
+        function isSafePhoto(value) {
+          return typeof value === 'string' && /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(value)
+        }
+
+        function addText(parent, tag, value, className) {
+          const element = document.createElement(tag)
+          element.textContent = value == null ? '' : String(value)
+          if (className) element.className = className
+          parent.append(element)
+          return element
+        }
+
+        function appendEntry(container, title, detail, description) {
+          const entry = document.createElement('article')
+          entry.className = 'cv-entry'
+          if (title) addText(entry, 'h3', title)
+          if (detail) addText(entry, 'p', detail)
+          if (description) addText(entry, 'p', description)
+          container.append(entry)
+        }
+
+        function appendSection(container, title, callback) {
+          const section = document.createElement('section')
+          section.className = 'cv-section'
+          addText(section, 'h2', title)
+          callback(section)
+          container.append(section)
+        }
+
+        function addEmpty(container) {
+          addText(container, 'p', 'Aucun élément renseigné.', 'cv-empty')
+        }
+
+        function renderPreview() {
+          preview.replaceChildren()
+          const hero = document.createElement('header')
+          hero.className = 'cv-hero'
+          const intro = document.createElement('div')
+          addText(intro, 'p', cv.ui.introLabel || 'CV', 'eyebrow')
+          addText(intro, 'h1', cv.identity.name)
+          addText(intro, 'p', cv.identity.title, 'cv-title')
+          addText(intro, 'p', cv.identity.tagline, 'cv-tagline')
+          hero.append(intro)
+          if (isSafePhoto(cv.identity.photo)) {
+            const image = document.createElement('img')
+            image.src = cv.identity.photo
+            image.alt = cv.identity.name
+            hero.append(image)
+          }
+          preview.append(hero)
+
+          appendSection(preview, cv.ui.profileHeading || 'Profil', (section) => {
+            addText(section, 'p', cv.profile, 'cv-copy')
+            const tags = document.createElement('ul')
+            tags.className = 'cv-tags'
+            cv.qualities.forEach((quality) => addText(tags, 'li', quality))
+            section.append(tags)
+          })
+          appendSection(preview, cv.ui.experienceHeading || 'Expériences', (section) => {
+            if (!cv.experiences.length) return addEmpty(section)
+            cv.experiences.forEach((item) => appendEntry(section, item.role, item.organization, item.description))
+          })
+          appendSection(preview, cv.ui.educationHeading || 'Formation', (section) => {
+            if (!cv.education.length) return addEmpty(section)
+            cv.education.forEach((item) => appendEntry(section, item.degree, item.institution, ''))
+          })
+          appendSection(preview, cv.ui.skillsHeading || 'Compétences', (section) => {
+            if (!cv.skills.length) return addEmpty(section)
+            cv.skills.forEach((item) => appendEntry(section, item.name, item.level, ''))
+          })
+          appendSection(preview, cv.ui.languagesHeading || 'Langues', (section) => {
+            if (!cv.languages.length) return addEmpty(section)
+            cv.languages.forEach((item) => appendEntry(section, item.name, item.level, ''))
+          })
+          appendSection(preview, cv.ui.projectsHeading || 'Projets', (section) => {
+            if (!cv.projects.length) return addText(section, 'p', cv.ui.emptyProjects, 'cv-empty')
+            cv.projects.forEach((item) => appendEntry(section, item.name, '', item.description))
+          })
+          appendSection(preview, cv.ui.contactHeading || 'Contact', (section) => {
+            addText(section, 'p', cv.ui.contactMessage, 'cv-copy')
+            if (cv.contact.email) addText(section, 'p', cv.contact.email, 'cv-copy')
+            cv.contact.links.forEach((item) => appendEntry(section, item.label, item.href, ''))
+            if (!cv.contact.email && !cv.contact.links.length) addText(section, 'p', cv.ui.contactUnavailable, 'cv-copy')
+          })
+        }
+
+        function persist() {
+          try {
+            localStorage.setItem(draftKey, JSON.stringify(cv))
+            window.clearTimeout(saveAnnouncementTimer)
+            saveAnnouncementTimer = window.setTimeout(
+              () => setStatus('Brouillon enregistré automatiquement dans ce navigateur.'),
+              500,
+            )
+          } catch (error) {
+            setStatus('Le brouillon n’a pas pu être enregistré : ' + error.message, true)
+          }
+        }
+
+        function updateView() {
+          renderPreview()
+          persist()
+        }
+
+        function setPath(path, value) {
+          const keys = path.split('.')
+          let target = cv
+          for (const key of keys.slice(0, -1)) target = target[key]
+          target[keys[keys.length - 1]] = value
+        }
+
+        function getList(path) {
+          return path.split('.').reduce((value, key) => value[key], cv)
+        }
+
+        function blankItem(path) {
+          if (path === 'qualities') return ''
+          if (path === 'experiences') return { role: '', organization: '', description: '' }
+          if (path === 'education') return { degree: '', institution: '' }
+          if (path === 'skills' || path === 'languages') return { name: '', level: '' }
+          if (path === 'projects') return { name: '', description: '' }
+          if (path === 'contact.links') return { label: '', href: '' }
+          throw new Error('Cette liste ne peut pas être modifiée.')
+        }
+
+        editor.addEventListener('input', (event) => {
+          const field = event.target.closest('[data-path]')
+          if (!field) return
+          setPath(field.dataset.path, field.value)
+          if (field.dataset.path === 'identity.name' || field.dataset.path === 'identity.title') {
+            cv.pageTitle = cv.identity.name + ' — ' + cv.identity.title
+            cv.metaDescription = 'CV de ' + cv.identity.name + ', ' + cv.identity.title + '.'
+          }
+          updateView()
+        })
+
+        editor.addEventListener('change', async (event) => {
+          if (event.target.id !== 'photo-file' || !event.target.files.length) return
+          const file = event.target.files[0]
+          try {
+            if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+              throw new Error('Choisissez une image JPEG, PNG ou WebP.')
+            }
+            if (file.size > 20 * 1024 * 1024) throw new Error('La photo d’origine dépasse la limite de 20 Mo.')
+            if (!window.createImageBitmap) throw new Error('La réduction automatique n’est pas prise en charge par ce navigateur.')
+            setStatus('Réduction de la photo…')
+            const bitmap = await createImageBitmap(file)
+            const scale = Math.min(1, 900 / bitmap.width, 1100 / bitmap.height)
+            const canvas = document.createElement('canvas')
+            canvas.width = Math.max(1, Math.round(bitmap.width * scale))
+            canvas.height = Math.max(1, Math.round(bitmap.height * scale))
+            const context = canvas.getContext('2d')
+            if (!context) throw new Error('Impossible de préparer la photo dans ce navigateur.')
+            context.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+            bitmap.close()
+            let quality = 0.84
+            let blob = null
+            do {
+              blob = await new Promise((resolve) => canvas.toBlob(resolve, 'image/jpeg', quality))
+              quality -= 0.12
+            } while (blob && blob.size > 500 * 1024 && quality >= 0.48)
+            if (!blob) throw new Error('La réduction de la photo a échoué.')
+            if (blob.size > 700 * 1024) throw new Error('La photo reste trop volumineuse après réduction.')
+            const reader = new FileReader()
+            reader.onload = () => {
+              cv.identity.photo = String(reader.result)
+              renderEditor()
+              updateView()
+            }
+            reader.onerror = () => setStatus('Impossible de lire la photo sélectionnée.', true)
+            reader.readAsDataURL(blob)
+          } catch (error) {
+            setStatus(error.message, true)
+          }
+        })
+
+        editor.addEventListener('click', (event) => {
+          if (event.target.closest('#choose-photo')) {
+            editor.querySelector('#photo-file').click()
+            return
+          }
+          const button = event.target.closest('button[data-action]')
+          if (!button) return
+          const { action, list: path, index: indexText } = button.dataset
+          if (action === 'clear-photo') {
+            cv.identity.photo = ''
+            renderEditor()
+            updateView()
+            return
+          }
+          const items = getList(path)
+          let focusIndex = 0
+          if (action === 'add') {
+            items.push(blankItem(path))
+            focusIndex = items.length - 1
+          } else {
+            const index = Number(indexText)
+            if (!Number.isInteger(index) || index < 0 || index >= items.length) return
+            if (action === 'remove') {
+              items.splice(index, 1)
+              focusIndex = Math.min(index, items.length - 1)
+            }
+            if (action === 'up' && index > 0) {
+              [items[index - 1], items[index]] = [items[index], items[index - 1]]
+              focusIndex = index - 1
+            }
+            if (action === 'down' && index < items.length - 1) {
+              [items[index + 1], items[index]] = [items[index], items[index + 1]]
+              focusIndex = index + 1
+            }
+          }
+          renderEditor()
+          updateView()
+          const row = focusIndex >= 0
+            ? editor.querySelector('.list[data-list="' + path + '"] .list-item:nth-child(' + (focusIndex + 1) + ')')
+            : null
+          const focusTarget = row
+            ? row.querySelector('input, textarea')
+            : editor.querySelector('button[data-action="add"][data-list="' + path + '"]')
+          focusTarget?.focus()
+        })
+
+        document.querySelector('#import-button').addEventListener('click', () => importFile.click())
+        importFile.addEventListener('change', async () => {
+          const file = importFile.files[0]
+          if (!file) return
+          try {
+            const content = await file.text()
+            const imported = file.name.toLowerCase().endsWith('.json')
+              ? validateData(JSON.parse(content))
+              : parseIndex(content)
+            cv = imported
+            renderEditor()
+            updateView()
+            setStatus('CV importé. Le brouillon a été enregistré dans ce navigateur.')
+          } catch (error) {
+            setStatus('Import impossible : ' + error.message, true)
+          } finally {
+            importFile.value = ''
+          }
+        })
+
+        function download(filename, content, type) {
+          const blob = new Blob([content], { type })
+          const url = URL.createObjectURL(blob)
+          const link = document.createElement('a')
+          link.href = url
+          link.download = filename
+          document.body.append(link)
+          link.click()
+          link.remove()
+          setTimeout(() => URL.revokeObjectURL(url), 1000)
+        }
+
+        document.querySelector('#export-json').addEventListener('click', () => {
+          if (!cv) return setStatus('Chargez d’abord un CV.', true)
+          download('sauvegarde-cv.json', JSON.stringify(cv, null, 2), 'application/json;charset=utf-8')
+          setStatus('Sauvegarde JSON téléchargée.')
+        })
+
+        document.querySelector('#publish').addEventListener('click', () => {
+          if (!cv) return setStatus('Chargez d’abord un CV.', true)
+          const safeJSON = JSON.stringify(cv, null, 2)
+            .replace(/</g, '\\u003c')
+            .replace(/\u2028/g, '\\u2028')
+            .replace(/\u2029/g, '\\u2029')
+          const htmlEscape = (value) => String(value).replace(/[&<>"']/g, (character) => ({
+            '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+          })[character])
+          const scriptClosingTag = '<' + '/script>'
+          const html = `<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f8fafc" />
+    <meta name="description" content="${htmlEscape(cv.metaDescription || '')}" />
+    <title>${htmlEscape(cv.pageTitle || cv.identity.name)}</title>
+  </head>
+  <body class="bg-slate-50 text-slate-900 antialiased">
+    <script type="application/json" id="cv-data">
+${safeJSON}
+    ${scriptClosingTag}
+    <div id="app"></div>
+    <script type="module" src="/src/main.js">${scriptClosingTag}
+  </body>
+</html>
+`
+          download('index.html', html, 'text/html;charset=utf-8')
+          setStatus('index.html téléchargé. Remplacez le fichier à la racine du projet.')
+        })
+
+        function loadData(value, message) {
+          cv = validateData(value)
+          renderEditor()
+          renderPreview()
+          setStatus(message)
+        }
+
+        async function start() {
+          let draftError = ''
+          try {
+            const saved = localStorage.getItem(draftKey)
+            if (saved) {
+              try {
+                loadData(JSON.parse(saved), 'Brouillon local chargé. Les modifications restent dans ce navigateur.')
+                return
+              } catch (error) {
+                draftError = 'Le brouillon enregistré est illisible : ' + error.message + ' '
+              }
+            }
+          } catch (error) {
+            draftError = 'Le stockage local est inaccessible : ' + error.message + ' '
+          }
+
+          try {
+            const indexURL = new URL('./index.html', window.location.href)
+            const response = await fetch(indexURL, { cache: 'no-store' })
+            if (!response.ok) throw new Error('Réponse HTTP ' + response.status)
+            loadData(parseIndex(await response.text()), 'CV chargé depuis index.html. Les modifications seront enregistrées dans ce navigateur.')
+          } catch (error) {
+            setStatus(draftError + 'Chargement automatique impossible. Choisissez index.html ou une sauvegarde JSON.', true)
+          }
+        }
+
+        start()
+      })()
+    </script>
+  </body>
+</html>
