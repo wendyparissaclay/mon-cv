@@ -1,3 +1,4 @@
+<!-- Lucide icon license notices: ./lucide-icons-LICENSE.txt -->
 <!doctype html>
 <html lang="fr">
   <head>
@@ -16,11 +17,13 @@
       body { margin: 0; }
       a { color: var(--color-accent); text-underline-offset: 3px; }
       a:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; border-radius: 3px; }
+      .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+      .icon { width: 16px; height: 16px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
       .shell { max-width: 900px; margin: auto; padding: 28px 20px 64px; }
       .top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 30px; }
       .brand { display: flex; align-items: center; gap: 12px; color: #0f172a; font-weight: 700; text-decoration: none; }
       .mark { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 13px; background: var(--color-primary); color: #fff; }
-      .button { display: inline-flex; min-height: 42px; align-items: center; border: 1px solid #cbd5e1; border-radius: 999px; padding: 8px 16px; background: #fff; font-weight: 650; text-decoration: none; }
+      .button { display: inline-flex; min-height: 42px; align-items: center; gap: 8px; border: 1px solid #cbd5e1; border-radius: 999px; padding: 8px 16px; background: #fff; font-weight: 650; text-decoration: none; }
       main { border: 1px solid #e2e8f0; border-radius: 24px; padding: clamp(22px, 5vw, 46px); background: #fff; box-shadow: 0 8px 30px #0f172a0b; }
       h1 { margin: 0 0 12px; font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.04em; }
       .intro { margin: 0 0 28px; color: #475569; line-height: 1.7; }
@@ -35,13 +38,16 @@
     </style>
   </head>
   <body>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="legal-icon-arrow-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+    </svg>
     <div class="shell">
       <header class="top">
         <a class="brand" href="./" aria-label="Retour au CV">
           <span class="mark" aria-hidden="true">WE</span>
           <span>Wendy EBOUEA</span>
         </a>
-        <a class="button" href="./">Retour au CV</a>
+        <a class="button" href="./"><svg class="icon" aria-hidden="true" focusable="false"><use href="#legal-icon-arrow-left"/></svg>Retour au CV</a>
       </header>
       <main>
         <h1>Mentions légales</h1>
@@ -83,6 +89,11 @@
             <li>Indiquer le nom et les coordonnées de l’hébergeur réellement utilisé.</li>
             <li>Vérifier les informations de confidentialité et les droits sur les images et contenus publiés.</li>
           </ul>
+        </section>
+
+        <section>
+          <h2>Licences des icônes</h2>
+          <p>Les icônes Lucide utilisées sur le site sont distribuées sous licences ISC et MIT. <a href="./lucide-icons-LICENSE.txt">Consulter les notices de licence.</a></p>
         </section>
       </main>
       <footer>Page d’information du CV en ligne</footer>

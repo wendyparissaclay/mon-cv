@@ -1,4 +1,21 @@
 import './style.css'
+import {
+  ArrowRight,
+  BriefcaseBusiness,
+  CalendarDays,
+  ChartNoAxesCombined,
+  createIcons,
+  ExternalLink,
+  FolderKanban,
+  GraduationCap,
+  House,
+  Languages,
+  Link,
+  Mail,
+  MapPin,
+  Printer,
+  UserRound,
+} from 'lucide'
 
 const dataElement = document.querySelector('#cv-data')
 const app = document.querySelector('#app')
@@ -31,8 +48,29 @@ const safeHref = (value) => {
   return null
 }
 
+const sectionIcons = {
+  profil: 'user-round',
+  experiences: 'briefcase-business',
+  formation: 'graduation-cap',
+  competences: 'chart-no-axes-combined',
+  langues: 'languages',
+  projets: 'folder-kanban',
+  contact: 'mail',
+}
+
+const navigationIcons = {
+  '#accueil': 'house',
+  '#profil': 'user-round',
+  '#experiences': 'briefcase-business',
+  '#formation': 'graduation-cap',
+  '#competences': 'chart-no-axes-combined',
+  '#langues': 'languages',
+  '#projets': 'folder-kanban',
+  '#contact': 'mail',
+}
+
 const sectionHeading = (id, title) =>
-  `<h2 id="${id}-heading" class="mb-7 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl">${escapeHtml(title)}</h2>`
+  `<h2 id="${id}-heading" class="mb-7 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl"><i data-lucide="${sectionIcons[id]}" class="size-5 shrink-0 text-accent sm:size-6" aria-hidden="true"></i>${escapeHtml(title)}</h2>`
 
 const experienceCards = cv.experiences.map((experience) => `
   <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" data-reveal-item>
@@ -82,7 +120,8 @@ const contactLinks = [
   const href = safeHref(link.href)
   if (!href) return ''
   const external = /^https?:\/\//i.test(href)
-  return `<a class="inline-flex min-h-11 items-center justify-center rounded-full bg-accent px-5 py-2 font-medium text-white transition-colors hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noreferrer"' : ''}>${escapeHtml(link.label)}</a>`
+  const icon = href.startsWith('mailto:') ? 'mail' : external ? 'external-link' : 'link'
+  return `<a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 py-2 font-medium text-white transition-colors hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noreferrer"' : ''}><i data-lucide="${icon}" class="size-4 shrink-0" aria-hidden="true"></i>${escapeHtml(link.label)}</a>`
 }).join('')
 
 app.innerHTML = `
@@ -96,14 +135,14 @@ app.innerHTML = `
         <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-sm font-bold text-white" aria-hidden="true">${escapeHtml(cv.identity.initials)}</span>
         <span class="truncate text-sm font-semibold text-slate-950 sm:text-base">${escapeHtml(cv.identity.name)}</span>
       </a>
-      <button id="print-cv" class="min-h-11 shrink-0 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" type="button">${escapeHtml(cv.ui.printButton)}</button>
+      <button id="print-cv" class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" type="button"><i data-lucide="printer" class="size-4 shrink-0" aria-hidden="true"></i>${escapeHtml(cv.ui.printButton)}</button>
     </div>
     <nav class="border-t border-slate-100" aria-label="${escapeHtml(cv.ui.navigationLabel)}">
       <ul class="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-3 py-2 sm:justify-center sm:px-6 lg:px-8">
         ${cv.navigation.map((item) => {
           const href = safeHref(item.href)
           return href
-            ? `<li class="shrink-0"><a class="inline-flex min-h-10 items-center rounded-full px-3 text-sm font-medium text-slate-700 transition-colors hover:bg-accent/5 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent" href="${escapeHtml(href)}">${escapeHtml(item.label)}</a></li>`
+            ? `<li class="shrink-0"><a class="inline-flex min-h-10 items-center gap-2 rounded-full px-3 text-sm font-medium text-slate-700 transition-colors hover:bg-accent/5 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent" href="${escapeHtml(href)}">${navigationIcons[href] ? `<i data-lucide="${navigationIcons[href]}" class="size-4 shrink-0" aria-hidden="true"></i>` : ''}${escapeHtml(item.label)}</a></li>`
             : ''
         }).join('')}
       </ul>
@@ -119,12 +158,12 @@ app.innerHTML = `
         <p class="mt-3 text-xl font-medium text-slate-100 sm:text-2xl" data-hero-subtitle>${escapeHtml(cv.identity.title)}</p>
         <p class="mt-4 max-w-3xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">${escapeHtml(cv.identity.tagline)}</p>
         <ul class="mt-5 flex flex-wrap gap-2" aria-label="${escapeHtml(cv.ui.availabilityLabel)}">
-          <li class="rounded-full border border-white/40 bg-black/15 px-4 py-2 text-sm leading-5 text-white"><span class="font-semibold">${escapeHtml(cv.ui.availabilityLabel)} :</span> ${escapeHtml(cv.identity.availability.from)}</li>
-          <li class="rounded-full border border-white/40 bg-black/15 px-4 py-2 text-sm leading-5 text-white"><span class="font-semibold">${escapeHtml(cv.ui.mobilityLabel)} :</span> ${escapeHtml(cv.identity.availability.mobility)}</li>
+          <li class="inline-flex items-center gap-2 rounded-full border border-white/40 bg-black/15 px-4 py-2 text-sm leading-5 text-white"><i data-lucide="calendar-days" class="size-4 shrink-0" aria-hidden="true"></i><span><span class="font-semibold">${escapeHtml(cv.ui.availabilityLabel)} :</span> ${escapeHtml(cv.identity.availability.from)}</span></li>
+          <li class="inline-flex items-center gap-2 rounded-full border border-white/40 bg-black/15 px-4 py-2 text-sm leading-5 text-white"><i data-lucide="map-pin" class="size-4 shrink-0" aria-hidden="true"></i><span><span class="font-semibold">${escapeHtml(cv.ui.mobilityLabel)} :</span> ${escapeHtml(cv.identity.availability.mobility)}</span></li>
         </ul>
         <div class="mt-7 flex flex-wrap gap-3" data-hero-actions>
-          <a class="inline-flex min-h-11 items-center justify-center rounded-full bg-white px-5 py-2 font-semibold text-primary transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#experiences">${escapeHtml(cv.ui.introLink)}</a>
-          <a class="inline-flex min-h-11 items-center justify-center rounded-full border border-white/50 px-5 py-2 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#contact">${escapeHtml(cv.ui.contactLink)}</a>
+          <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-5 py-2 font-semibold text-primary transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#experiences"><i data-lucide="arrow-right" class="size-4 shrink-0" aria-hidden="true"></i>${escapeHtml(cv.ui.introLink)}</a>
+          <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/50 px-5 py-2 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#contact"><i data-lucide="mail" class="size-4 shrink-0" aria-hidden="true"></i>${escapeHtml(cv.ui.contactLink)}</a>
         </div>
       </div>
     </section>
@@ -177,6 +216,25 @@ app.innerHTML = `
     <p>${escapeHtml(cv.identity.name)} · ${escapeHtml(cv.ui.footer)} · <a class="font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="./mentions-legales.html">${escapeHtml(cv.ui.legalLink)}</a></p>
   </footer>
 `
+
+createIcons({
+  icons: {
+    ArrowRight,
+    BriefcaseBusiness,
+    CalendarDays,
+    ChartNoAxesCombined,
+    ExternalLink,
+    FolderKanban,
+    GraduationCap,
+    House,
+    Languages,
+    Link,
+    Mail,
+    MapPin,
+    Printer,
+    UserRound,
+  },
+})
 
 document.querySelector('#print-cv').addEventListener('click', () => window.print())
 

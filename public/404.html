@@ -1,3 +1,4 @@
+<!-- Lucide icon license notices: ./lucide-icons-LICENSE.txt -->
 <!doctype html>
 <html lang="fr">
   <head>
@@ -13,21 +14,26 @@
       :root { --color-primary: #4b3621; --color-accent: #762c42; --color-background: #faf8f5; font-family: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #0f172a; background: var(--color-background); font-synthesis: none; text-rendering: optimizeLegibility; }
       * { box-sizing: border-box; }
       body { display: grid; min-height: 100vh; margin: 0; place-items: center; padding: 24px; }
+      .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+      .icon { width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
       main { width: min(100%, 700px); border-radius: 28px; padding: clamp(28px, 7vw, 62px); background: var(--color-primary); color: #fff; box-shadow: 0 20px 60px #0f172a20; }
       .code { margin: 0; color: var(--color-background); font-size: .85rem; font-weight: 750; letter-spacing: .18em; }
       h1 { margin: 14px 0; font-size: clamp(2.5rem, 9vw, 4.5rem); letter-spacing: -.06em; line-height: 1; }
       p { max-width: 48ch; color: #e2e8f0; line-height: 1.75; }
-      a { display: inline-flex; min-height: 46px; align-items: center; margin-top: 16px; border-radius: 999px; padding: 10px 19px; background: #fff; color: var(--color-primary); font-weight: 700; text-decoration: none; }
+      a { display: inline-flex; min-height: 46px; align-items: center; gap: 9px; margin-top: 16px; border-radius: 999px; padding: 10px 19px; background: #fff; color: var(--color-primary); font-weight: 700; text-decoration: none; }
       a:hover { background: color-mix(in srgb, var(--color-accent) 8%, white); }
       a:focus-visible { outline: 3px solid var(--color-background); outline-offset: 4px; }
     </style>
   </head>
   <body>
+    <svg class="icon-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="error-icon-house" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    </svg>
     <main>
       <p class="code">ERREUR 404</p>
       <h1>Page introuvable</h1>
       <p>Cette adresse ne correspond à aucune page de ce CV. Vous pouvez revenir à l’accueil pour consulter le parcours.</p>
-      <a href="./">Retour au CV</a>
+      <a href="./"><svg class="icon" aria-hidden="true" focusable="false"><use href="#error-icon-house"/></svg>Retour au CV</a>
     </main>
   </body>
 </html>
