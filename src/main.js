@@ -12,6 +12,48 @@ cv.qualities = [
   'Canva',
   'VS Code',
 ]
+cv.education = [
+  {
+    degree: 'Master 1 — Stratégie & Management International',
+    institution: 'Université Paris-Saclay (92)',
+    period: '2026–2028',
+  },
+  {
+    degree: 'Double licence Économie-Gestion, spécialisée en gestion des entreprises',
+    institution: 'Université Paris-Saclay (92)',
+    period: '2025–2026',
+  },
+  {
+    degree: 'Diplôme universitaire Anglais–Allemand, niveau 2',
+    institution: 'Université Paris-Saclay (91)',
+    period: '2023–2024',
+  },
+]
+cv.skills = [
+  { name: "Capable de m'adapter" },
+  { name: 'Consciencieuse' },
+  { name: 'Curieuse' },
+  { name: 'Créative' },
+  { name: 'Patiente' },
+  { name: 'Organisée' },
+  { name: 'Indépendante' },
+  { name: 'Rigoureuse' },
+  { name: 'Réactive' },
+]
+cv.projects = [
+  {
+    name: 'Travail de M1 — Conscious unbossing',
+    description: 'Travail universitaire de M1 sur le conscious unbossing. PDF à ajouter.',
+  },
+  {
+    name: 'Mémoire de M1',
+    description: 'Mémoire de Master 1. PDF à ajouter.',
+  },
+  {
+    name: 'CampusScope',
+    description: 'Projet CampusScope. PDF à ajouter.',
+  },
+]
 cv.experiences[0].period = 'Stage, mars 2026 à juillet 2026 (4 mois)'
 cv.experiences[1].period = 'CDD saisonnier, 21, 22, 23 juillet 2023 & 18, 19, 20 juillet 2025'
 cv.experiences[2].period = 'CDD saisonnier, de juin à septembre 2023'
@@ -55,7 +97,10 @@ cv.volunteering = [
 ]
 cv.navigation.splice(3, 0, { label: 'Bénévolat', href: '#benevolat' })
 cv.ui.benevolatHeading = 'Bénévolat'
-cv.ui.visualsComingSoon = 'Visuels / Album terrain (à venir)'
+cv.ui.formationHeading = cv.ui.educationHeading
+cv.ui.competencesHeading = cv.ui.skillsHeading
+cv.ui.languesHeading = cv.ui.languagesHeading
+cv.ui.projetsHeading = cv.ui.projectsHeading
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -121,7 +166,10 @@ const cvEn = {
     profileHeading: 'Profile',
     experienceHeading: 'Experience',
     benevolatHeading: 'Volunteering',
-    visualsComingSoon: 'Fieldwork visuals / album (coming soon)',
+    formationHeading: 'Education',
+    competencesHeading: 'Skills',
+    languesHeading: 'Languages',
+    projetsHeading: 'Projects',
     educationHeading: 'Education',
     skillsHeading: 'Skills',
     languagesHeading: 'Languages',
@@ -171,11 +219,20 @@ const cvEn = {
     { role: 'Guest services and crowd flow management', organization: 'WE LOVE GREEN / SOLIDAYS FESTIVAL', period: '5/6/7 June 2026 - 6,7,8 June 2025 / 27,28,29 June 2025', description: 'Welcomed festival-goers, managed ticketing and visitor flows around queues, and supported distribution near the main stages.' },
   ],
   education: [
-    { degree: 'Master 1 — Strategy & International Management (SMI)', institution: 'Paris-Saclay University' },
+    { degree: 'Master 1 — Strategy & International Management', institution: 'Paris-Saclay University (92)', period: '2026–2028' },
+    { degree: 'Double Bachelor’s degree in Economics and Management, specialising in Business Management', institution: 'Paris-Saclay University (92)', period: '2025–2026' },
+    { degree: 'University Diploma in English–German, Level 2', institution: 'Paris-Saclay University (91)', period: '2023–2024' },
   ],
   skills: [
-    { name: 'Project management', level: 'International perspective' },
-    { name: 'Communication', level: 'Professional' },
+    { name: 'Adaptable' },
+    { name: 'Conscientious' },
+    { name: 'Curious' },
+    { name: 'Creative' },
+    { name: 'Patient' },
+    { name: 'Organised' },
+    { name: 'Independent' },
+    { name: 'Rigorous' },
+    { name: 'Responsive' },
   ],
   qualities: [
     'Pack Weezevent',
@@ -191,7 +248,20 @@ const cvEn = {
     { name: 'German', level: 'Intermediate (B1–B2)' },
     { name: 'Russian', level: 'Beginner (high school)' },
   ],
-  projects: cv.projects,
+  projects: [
+    {
+      name: 'M1 project — Conscious unbossing',
+      description: 'M1 academic project on conscious unbossing. PDF to be added.',
+    },
+    {
+      name: 'M1 thesis',
+      description: 'Master’s thesis. PDF to be added.',
+    },
+    {
+      name: 'CampusScope',
+      description: 'CampusScope project. PDF to be added.',
+    },
+  ],
   contact: cv.contact,
 }
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
@@ -339,17 +409,18 @@ const volunteeringCards = cv.volunteering.map((item, index) => `
   </article>
 `).join('')
 
-const educationCards = cv.education.map((item) => `
-  <article class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8" data-reveal-item data-education="${cv.education.indexOf(item)}">
+const educationCards = cv.education.map((item, index) => `
+  <article class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8" data-reveal-item data-education="${index}">
     <h3 class="font-serif text-xl font-semibold text-slate-950" data-education-degree>${escapeHtml(item.degree)}</h3>
+    ${item.period ? `<p class="mt-2 text-sm text-slate-600" data-education-period>${escapeHtml(item.period)}</p>` : ''}
     <p class="mt-2 leading-7 text-slate-700" data-education-institution>${escapeHtml(item.institution)}</p>
   </article>
 `).join('')
 
-const skillCards = cv.skills.map((skill) => `
-  <li class="flex items-center justify-between gap-4 rounded-md border border-slate-200 bg-white p-5 shadow-sm" data-skill="${cv.skills.indexOf(skill)}">
+const skillCards = cv.skills.map((skill, index) => `
+  <li class="flex items-center justify-between gap-4 rounded-md border border-slate-200 bg-white p-5 shadow-sm" data-skill="${index}">
     <span class="font-medium text-slate-900" data-skill-name>${escapeHtml(skill.name)}</span>
-    <span class="shrink-0 rounded-md bg-accent/5 px-3 py-1 text-sm font-medium text-accent" data-skill-level>${escapeHtml(skill.level)}</span>
+    ${skill.level ? `<span class="shrink-0 rounded-md bg-accent/5 px-3 py-1 text-sm font-medium text-accent" data-skill-level>${escapeHtml(skill.level)}</span>` : ''}
   </li>
 `).join('')
 
@@ -361,8 +432,8 @@ const languageCards = cv.languages.map((language) => `
 `).join('')
 
 const projectCards = cv.projects.length
-  ? cv.projects.map((project) => `
-    <article class="rounded-md border border-slate-200 bg-white p-6 shadow-sm" data-reveal-item data-project="${cv.projects.indexOf(project)}">
+  ? cv.projects.map((project, index) => `
+    <article class="rounded-md border border-slate-200 bg-white p-6 shadow-sm" data-reveal-item data-project="${index}">
       <h3 class="font-serif text-xl font-semibold text-slate-950" data-project-name>${escapeHtml(project.name)}</h3>
       <p class="mt-3 leading-7 text-slate-700" data-project-description>${escapeHtml(project.description)}</p>
     </article>
@@ -457,7 +528,6 @@ app.innerHTML = `
     <section id="benevolat" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="benevolat-heading">
       ${sectionHeading('benevolat', cv.ui.benevolatHeading)}
       <div class="grid gap-4 md:grid-cols-2">${volunteeringCards}</div>
-      <p class="mt-5 rounded-md border border-dashed border-slate-300 px-4 py-3 text-sm text-slate-600" data-i18n="visualsComingSoon">${escapeHtml(cv.ui.visualsComingSoon)}</p>
     </section>
 
     <section id="formation" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="formation-heading">
@@ -561,12 +631,21 @@ const setLanguage = (language, persist = false) => {
     if (!item) return
     element.querySelector('[data-education-degree]').textContent = item.degree
     element.querySelector('[data-education-institution]').textContent = item.institution
+    const period = element.querySelector('[data-education-period]')
+    if (period && item.period) period.textContent = item.period
+  })
+  document.querySelectorAll('[data-project]').forEach((element) => {
+    const project = localized.projects[Number(element.dataset.project)]
+    if (!project) return
+    element.querySelector('[data-project-name]').textContent = project.name
+    element.querySelector('[data-project-description]').textContent = project.description
   })
   document.querySelectorAll('[data-skill]').forEach((element) => {
     const skill = localized.skills[Number(element.dataset.skill)]
     if (!skill) return
     element.querySelector('[data-skill-name]').textContent = skill.name
-    element.querySelector('[data-skill-level]').textContent = skill.level
+    const level = element.querySelector('[data-skill-level]')
+    if (level && skill.level) level.textContent = skill.level
   })
   document.querySelectorAll('[data-language]').forEach((element) => {
     const item = localized.languages[Number(element.dataset.language)]
