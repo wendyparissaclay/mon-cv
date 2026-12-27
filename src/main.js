@@ -197,7 +197,6 @@ const cvEn = {
   ],
   identity: {
     ...cv.identity,
-    title: 'Cultural Event Production & Project Management',
     tagline: 'Cultural & event production — Strategy, coordination, and logistics.',
     availability: {
       from: 'March 2027',
@@ -488,10 +487,8 @@ app.innerHTML = `
     <section id="accueil" class="scroll-mt-36 grid items-center gap-8 rounded-md border border-[#E5DFD7] bg-primary px-6 py-8 text-white sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-10 sm:px-10 sm:py-12">
       ${photo}
       <div class="min-w-0">
-        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-200" data-i18n="introLabel">${escapeHtml(cv.ui.introLabel)}</p>
         <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl" data-hero-heading>${escapeHtml(cv.identity.name)}</h1>
-        <p class="mt-3 font-serif text-xl font-medium text-slate-100 sm:text-2xl" data-hero-subtitle>${escapeHtml(cv.identity.title)}</p>
-        <p class="mt-4 max-w-3xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8" data-hero-tagline>${escapeHtml(cv.identity.tagline)}</p>
+        <p class="mt-3 font-serif text-xl font-medium text-slate-100 sm:text-2xl" data-hero-tagline>${escapeHtml(cv.identity.tagline)}</p>
         <ul class="mt-5 flex flex-wrap gap-2" aria-label="${escapeHtml(cv.ui.availabilityLabel)}">
           <li class="inline-flex items-center gap-2 rounded-md border border-white/40 bg-black/15 px-4 py-2 text-sm leading-5 text-white"><i data-lucide="calendar-days" class="size-4 shrink-0" aria-hidden="true"></i><span><span class="font-semibold" data-i18n="availabilityLabel">${escapeHtml(cv.ui.availabilityLabel)} :</span> <span data-availability-from>${escapeHtml(cv.identity.availability.from)}</span></span></li>
           <li class="inline-flex items-center gap-2 rounded-md border border-white/40 bg-black/15 px-4 py-2 text-sm leading-5 text-white"><i data-lucide="map-pin" class="size-4 shrink-0" aria-hidden="true"></i><span><span class="font-semibold" data-i18n="mobilityLabel">${escapeHtml(cv.ui.mobilityLabel)} :</span> <span data-availability-mobility>${escapeHtml(cv.identity.availability.mobility)}</span></span></li>
@@ -589,7 +586,6 @@ const setLanguage = (language, persist = false) => {
     if (localized.ui[key] !== undefined) element.textContent = localized.ui[key]
   })
 
-  document.querySelector('[data-hero-subtitle]').textContent = localized.identity.title
   document.querySelector('[data-hero-tagline]').textContent = localized.identity.tagline
   document.querySelector('[data-availability-from]').textContent = localized.identity.availability.from
   document.querySelector('[data-availability-mobility]').textContent = localized.identity.availability.mobility
@@ -895,7 +891,7 @@ const setupAnimations = async () => {
 
       const heroTargets = [
         document.querySelector('[data-hero-heading]'),
-        document.querySelector('[data-hero-subtitle]'),
+        document.querySelector('[data-hero-tagline]'),
         ...document.querySelectorAll('[data-hero-actions] > a, [data-hero-actions] > button'),
       ].filter(Boolean)
 
