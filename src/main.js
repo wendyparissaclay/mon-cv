@@ -1,5 +1,17 @@
 import './style.css'
 import cv from '../sauvegarde-cv (1).json'
+
+cv.identity.tagline = 'Production culturelle & événementielle — Stratégie, coordination et logistique.'
+cv.profile = "J'applique la gestion de projet, le pilotage budgétaire et la coordination d'équipes à des festivals, lieux culturels et projets artistiques. À l'aise sur le terrain comme dans la structuration en amont, je recherche un stage à partir de mars 2027 en France ou à l'international."
+cv.qualities = [
+  'Pack Weezevent',
+  'Pack Office 365',
+  'Excel (Tableaux croisés dynamiques)',
+  'R Commander',
+  'Trello',
+  'Canva',
+  'VS Code',
+]
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -91,13 +103,13 @@ const cvEn = {
   identity: {
     ...cv.identity,
     title: 'Cultural Event Production & Project Management',
-    tagline: 'M1 Strategy & International Management at Paris-Saclay, applying my training to cultural management, event production and artistic projects.',
+    tagline: 'Cultural & event production — Strategy, coordination, and logistics.',
     availability: {
       from: 'March 2027',
       mobility: 'France and international',
     },
   },
-  profile: 'A dynamic M1 Strategy & International Management student at Paris-Saclay, with a strong interest in cultural management, event production and artistic projects. I bring an international perspective, operational rigor and a hands-on approach to building meaningful cultural experiences.',
+  profile: 'I apply project management, budgeting, and team coordination to festivals, cultural venues, and artistic projects. Comfortable both on site and in upstream planning, I am looking for an internship starting March 2027 in France or abroad.',
   experiences: [
     { role: 'Production Assistant (Accreditation / Cashless / Invitations)', organization: 'Beauregard Festival (14)', description: 'Configured sales points through Weezpay before the festival and monitored cashless operations. Managed ticketing with Excel and partner invitation deliveries. Prepared accreditation badges for teams, providers, suppliers, artists and exhibitors. Supported artist hospitality operations and coordinated course requests. Welcomed teams and artists on site, distributed access credentials and followed ticketing reports using cross-referenced tables.' },
     { role: 'Guest Services Agent', organization: 'Lollapalooza Festival (75)', description: 'Verified ticket validity with Weezevent scanners, managed visitor flows at entrances, worked collaboratively and resolved disputes.' },
@@ -110,7 +122,15 @@ const cvEn = {
     { name: 'Project management', level: 'International perspective' },
     { name: 'Communication', level: 'Professional' },
   ],
-  qualities: ['Conscientious', 'Curious', 'Patient', 'Organised', 'Responsive', 'Rigorous'],
+  qualities: [
+    'Pack Weezevent',
+    'Pack Office 365',
+    'Excel (Tableaux croisés dynamiques)',
+    'R Commander',
+    'Trello',
+    'Canva',
+    'VS Code',
+  ],
   languages: [
     { name: 'English', level: 'Fluent (C1)' },
     { name: 'German', level: 'Intermediate (B1–B2)' },
