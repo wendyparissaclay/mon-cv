@@ -34,6 +34,7 @@ if (!dataElement || !app) {
 const themeStorageKey = 'wendy-cv-theme'
 const languageStorageKey = 'wendy-cv-language'
 const mailtoLink = 'mailto:wendebou@gmail.com?subject=Opportunit%C3%A9%20-%20Management%20culturel%20%2F%20Production'
+const publicCvPdfUrl = 'https://wendyparissaclay.github.io/mon-cv/cv-wendy-ebouea.pdf'
 
 const cvEn = {
   pageTitle: 'Wendy EBOUEA — Cultural Production & Event Management',
@@ -539,7 +540,9 @@ systemTheme.addEventListener('change', (event) => {
 
 if (themeStorageIssue) showActionFeedback(cv.ui.themeSaveError)
 
-document.querySelector('#print-cv').addEventListener('click', () => window.print())
+document.querySelector('#print-cv').addEventListener('click', () => {
+  window.open('./cv-wendy-ebouea.pdf', '_blank', 'noopener')
+})
 
 const copyTextToClipboard = async (text) => {
   if (navigator.clipboard && window.isSecureContext) {
@@ -602,6 +605,7 @@ let qrGenerationId = 0
 
 const renderQrCode = (qr) => {
   const namespace = 'http://www.w3.org/2000/svg'
+  const localized = currentLanguage === 'en' ? cvEn : cv
   const moduleCount = qr.getModuleCount()
   const quietZone = 4
   const dimension = moduleCount + quietZone * 2
@@ -609,7 +613,7 @@ const renderQrCode = (qr) => {
   svg.setAttribute('class', 'qr-svg')
   svg.setAttribute('viewBox', `0 0 ${dimension} ${dimension}`)
   svg.setAttribute('role', 'img')
-  svg.setAttribute('aria-label', cv.ui.qrCodeDescription)
+  svg.setAttribute('aria-label', localized.ui.qrCodeDescription)
   svg.setAttribute('focusable', 'false')
   svg.setAttribute('shape-rendering', 'crispEdges')
 
@@ -638,11 +642,12 @@ const renderQrCode = (qr) => {
 qrDisclosure.addEventListener('toggle', async () => {
   const requestId = ++qrGenerationId
   const qrLabel = qrDisclosure.querySelector('[data-qr-label]')
-  qrLabel.textContent = qrDisclosure.open ? cv.ui.qrCodeClose : cv.ui.qrCodeOpen
+  const localized = currentLanguage === 'en' ? cvEn : cv
+  qrLabel.textContent = qrDisclosure.open ? localized.ui.qrCodeClose : localized.ui.qrCodeOpen
   if (!qrDisclosure.open) return
 
   try {
-    const url = getShareUrl()
+    const url = publicCvPdfUrl
     if (url === generatedQrUrl && qrCode.querySelector('svg')) return
 
     qrMessage.textContent = cv.ui.qrCodeLoading
