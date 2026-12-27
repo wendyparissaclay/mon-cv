@@ -158,6 +158,7 @@ h3 {
   }
 
   :root[data-theme="dark"] #experiences article,
+  :root[data-theme="dark"] #benevolat article,
   :root[data-theme="dark"] #formation article,
   :root[data-theme="dark"] #competences li,
   :root[data-theme="dark"] #langues ul,

@@ -12,6 +12,50 @@ cv.qualities = [
   'Canva',
   'VS Code',
 ]
+cv.experiences[0].period = 'Stage, mars 2026 à juillet 2026 (4 mois)'
+cv.experiences[1].period = 'CDD saisonnier, 21, 22, 23 juillet 2023 & 18, 19, 20 juillet 2025'
+cv.experiences[2].period = 'CDD saisonnier, de juin à septembre 2023'
+cv.experiences.splice(1, 0, {
+  role: 'Agent enquêteur',
+  organization: 'Université Paris-Saclay (91)',
+  period: 'CDD étudiant, janv.–avr. 2025',
+  description: 'Relances en anglais auprès des diplômés, contribution à un taux de réponse supérieur à 70 % (contre environ 50 % les années précédentes) et recensement clair et structuré des réponses.',
+})
+cv.experiences.push({
+  role: 'Conseillère de vente',
+  organization: 'Cora Mode Femme (95)',
+  period: 'CDD saisonnier, juill.–août 2022',
+  description: 'Réassort des stocks en rayons, suivi de disponibilité et conseil client.',
+})
+cv.volunteering = [
+  {
+    role: 'Membre du bureau des arts',
+    organization: 'Faculté Jean Monnet',
+    period: 'Septembre 2026 actuellement',
+    description: 'Chargée du pôle event du Bureau des Arts : organisation des événements de l’année du BDA (gala, carnaval et soirées culturelles). Travail en équipe avec le pôle Arts & Culture.',
+  },
+  {
+    role: 'Prévention VHSS',
+    organization: 'FESTIVAL ROCK EN SEINE',
+    period: '26 - 30 Août 2026',
+    description: 'Prévention VHSS : gestion stand et maraudes.',
+  },
+  {
+    role: 'Gestion des caisses cashless',
+    organization: 'YARDLAND FESTIVAL',
+    period: '4,5,6 Juillet 2025',
+    description: 'Gestion des caisses dédiées au rechargement cashless des festivaliers.',
+  },
+  {
+    role: 'Accueil et gestion des flux',
+    organization: 'WE LOVE GREEN / SOLIDAYS FESTIVAL',
+    period: '5/6/7 Juin 2026 - 6,7,8 Juin 2025 / 27,28,29 Juin 2025',
+    description: 'Accueil des festivaliers, gestion de la billetterie/ Gestion des flux aux abords des différentes files et distribution aux abords des scènes principales.',
+  },
+]
+cv.navigation.splice(3, 0, { label: 'Bénévolat', href: '#benevolat' })
+cv.ui.benevolatHeading = 'Bénévolat'
+cv.ui.visualsComingSoon = 'Visuels / Album terrain (à venir)'
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -76,6 +120,8 @@ const cvEn = {
     contactLink: 'Contact me',
     profileHeading: 'Profile',
     experienceHeading: 'Experience',
+    benevolatHeading: 'Volunteering',
+    visualsComingSoon: 'Fieldwork visuals / album (coming soon)',
     educationHeading: 'Education',
     skillsHeading: 'Skills',
     languagesHeading: 'Languages',
@@ -94,6 +140,7 @@ const cvEn = {
     { label: 'Home', href: '#accueil' },
     { label: 'Profile', href: '#profil' },
     { label: 'Experience', href: '#experiences' },
+    { label: 'Volunteering', href: '#benevolat' },
     { label: 'Education', href: '#formation' },
     { label: 'Skills', href: '#competences' },
     { label: 'Languages', href: '#langues' },
@@ -111,9 +158,17 @@ const cvEn = {
   },
   profile: 'I apply project management, budgeting, and team coordination to festivals, cultural venues, and artistic projects. Comfortable both on site and in upstream planning, I am looking for an internship starting March 2027 in France or abroad.',
   experiences: [
-    { role: 'Production Assistant (Accreditation / Cashless / Invitations)', organization: 'Beauregard Festival (14)', description: 'Configured sales points through Weezpay before the festival and monitored cashless operations. Managed ticketing with Excel and partner invitation deliveries. Prepared accreditation badges for teams, providers, suppliers, artists and exhibitors. Supported artist hospitality operations and coordinated course requests. Welcomed teams and artists on site, distributed access credentials and followed ticketing reports using cross-referenced tables.' },
-    { role: 'Guest Services Agent', organization: 'Lollapalooza Festival (75)', description: 'Verified ticket validity with Weezevent scanners, managed visitor flows at entrances, worked collaboratively and resolved disputes.' },
-    { role: 'Guest Services Agent', organization: 'Gardens of the Palace of Versailles (78)', description: 'Welcomed visitors warmly and provided information in English, while managing visitor flows around the train stations.' },
+    { role: 'Production Assistant (Accreditation / Cashless / Invitations)', organization: 'Beauregard Festival (14)', period: 'Internship, March–July 2026 (4 months)', description: 'Configured sales points through Weezpay before the festival and monitored cashless operations. Managed ticketing with Excel and partner invitation deliveries. Prepared accreditation badges for teams, providers, suppliers, artists and exhibitors. Supported artist hospitality operations and coordinated course requests. Welcomed teams and artists on site, distributed access credentials and followed ticketing reports using cross-referenced tables.' },
+    { role: 'Survey Interviewer', organization: 'Université Paris-Saclay (91)', period: 'Student fixed-term contract, Jan–Apr 2025', description: 'Followed up with graduates in English, contributing to a response rate above 70% (versus approximately 50% in previous years), and compiled responses in a clear, structured format.' },
+    { role: 'Guest Services Agent', organization: 'Lollapalooza Festival (75)', period: 'Seasonal fixed-term contract, 21, 22, 23 July 2023 & 18, 19, 20 July 2025', description: 'Verified ticket validity with Weezevent scanners, managed visitor flows at entrances, worked collaboratively and resolved disputes.' },
+    { role: 'Guest Services Agent', organization: 'Gardens of the Palace of Versailles (78)', period: 'Seasonal fixed-term contract, June–September 2023', description: 'Welcomed visitors warmly and provided information in English, while managing visitor flows around the train stations.' },
+    { role: 'Sales Assistant', organization: 'Cora Mode Femme (95)', period: 'Seasonal fixed-term contract, Jul–Aug 2022', description: 'Restocked shop-floor shelves, monitored product availability and advised customers.' },
+  ],
+  volunteering: [
+    { role: 'Member of the Bureau des Arts', organization: 'Jean Monnet Faculty', period: 'September 2026 – present', description: 'Events lead for the Bureau des Arts: organised BDA events throughout the year (gala, carnival and cultural evenings). Worked as part of a team with the Arts & Culture division.' },
+    { role: 'VHSS prevention', organization: 'ROCK EN SEINE FESTIVAL', period: '26–30 August 2026', description: 'VHSS prevention: managed the stand and conducted outreach.' },
+    { role: 'Cashless till management', organization: 'YARDLAND FESTIVAL', period: '4, 5, 6 July 2025', description: 'Managed cashless top-up tills for festival-goers.' },
+    { role: 'Guest services and crowd flow management', organization: 'WE LOVE GREEN / SOLIDAYS FESTIVAL', period: '5/6/7 June 2026 - 6,7,8 June 2025 / 27,28,29 June 2025', description: 'Welcomed festival-goers, managed ticketing and visitor flows around queues, and supported distribution near the main stages.' },
   ],
   education: [
     { degree: 'Master 1 — Strategy & International Management (SMI)', institution: 'Paris-Saclay University' },
@@ -241,6 +296,7 @@ const safeHref = (value) => {
 const sectionIcons = {
   profil: 'user-round',
   experiences: 'briefcase-business',
+  benevolat: 'folder-kanban',
   formation: 'graduation-cap',
   competences: 'chart-no-axes-combined',
   langues: 'languages',
@@ -252,6 +308,7 @@ const navigationIcons = {
   '#accueil': 'house',
   '#profil': 'user-round',
   '#experiences': 'briefcase-business',
+  '#benevolat': 'folder-kanban',
   '#formation': 'graduation-cap',
   '#competences': 'chart-no-axes-combined',
   '#langues': 'languages',
@@ -262,12 +319,23 @@ const navigationIcons = {
 const sectionHeading = (id, title) =>
   `<h2 id="${id}-heading" class="mb-7 flex items-center gap-3 font-serif text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl"><i data-lucide="${sectionIcons[id]}" class="size-5 shrink-0 text-accent sm:size-6" aria-hidden="true"></i><span data-i18n="${id}Heading">${escapeHtml(title)}</span></h2>`
 
-const experienceCards = cv.experiences.map((experience) => `
-  <article class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8" data-reveal-item data-experience="${cv.experiences.indexOf(experience)}">
+const experienceCards = cv.experiences.map((experience, index) => `
+  <article class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8" data-reveal-item data-experience="${index}">
     <div class="mb-4 h-px w-12 bg-accent" aria-hidden="true"></div>
     <h3 class="font-serif text-xl font-semibold text-slate-950" data-experience-role>${escapeHtml(experience.role)}</h3>
     <p class="mt-1 font-medium text-accent" data-experience-org>${escapeHtml(experience.organization)}</p>
+    ${experience.period ? `<p class="mt-2 text-sm text-slate-600" data-experience-period>${escapeHtml(experience.period)}</p>` : ''}
     <p class="mt-4 leading-7 text-slate-700" data-experience-description>${escapeHtml(experience.description)}</p>
+  </article>
+`).join('')
+
+const volunteeringCards = cv.volunteering.map((item, index) => `
+  <article class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8" data-reveal-item data-volunteering="${index}">
+    <div class="mb-4 h-px w-12 bg-accent" aria-hidden="true"></div>
+    <h3 class="font-serif text-xl font-semibold text-slate-950" data-volunteering-role>${escapeHtml(item.role)}</h3>
+    ${item.organization ? `<p class="mt-1 font-medium text-accent" data-volunteering-org>${escapeHtml(item.organization)}</p>` : ''}
+    <p class="mt-2 text-sm text-slate-600" data-volunteering-period>${escapeHtml(item.period)}</p>
+    <p class="mt-4 leading-7 text-slate-700" data-volunteering-description>${escapeHtml(item.description)}</p>
   </article>
 `).join('')
 
@@ -386,6 +454,12 @@ app.innerHTML = `
       <div class="grid gap-4 md:grid-cols-2">${experienceCards}</div>
     </section>
 
+    <section id="benevolat" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="benevolat-heading">
+      ${sectionHeading('benevolat', cv.ui.benevolatHeading)}
+      <div class="grid gap-4 md:grid-cols-2">${volunteeringCards}</div>
+      <p class="mt-5 rounded-md border border-dashed border-slate-300 px-4 py-3 text-sm text-slate-600" data-i18n="visualsComingSoon">${escapeHtml(cv.ui.visualsComingSoon)}</p>
+    </section>
+
     <section id="formation" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="formation-heading">
       ${sectionHeading('formation', cv.ui.educationHeading)}
       <div class="grid gap-4 md:grid-cols-2">${educationCards}</div>
@@ -469,7 +543,18 @@ const setLanguage = (language, persist = false) => {
     if (!experience) return
     element.querySelector('[data-experience-role]').textContent = experience.role
     element.querySelector('[data-experience-org]').textContent = experience.organization
+    const period = element.querySelector('[data-experience-period]')
+    if (period && experience.period) period.textContent = experience.period
     element.querySelector('[data-experience-description]').textContent = experience.description
+  })
+  document.querySelectorAll('[data-volunteering]').forEach((element) => {
+    const item = localized.volunteering[Number(element.dataset.volunteering)]
+    if (!item) return
+    element.querySelector('[data-volunteering-role]').textContent = item.role
+    const organization = element.querySelector('[data-volunteering-org]')
+    if (organization && item.organization) organization.textContent = item.organization
+    element.querySelector('[data-volunteering-period]').textContent = item.period
+    element.querySelector('[data-volunteering-description]').textContent = item.description
   })
   document.querySelectorAll('[data-education]').forEach((element) => {
     const item = localized.education[Number(element.dataset.education)]
@@ -744,7 +829,7 @@ const setupAnimations = async () => {
         clearProps: 'opacity,visibility,transform',
       })
 
-      document.querySelectorAll('#profil, #experiences, #formation, #projets').forEach((section) => {
+      document.querySelectorAll('#profil, #experiences, #benevolat, #formation, #projets').forEach((section) => {
         const targets = section.querySelectorAll('[data-reveal-item]')
         if (!targets.length) return
 
