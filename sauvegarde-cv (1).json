@@ -1,0 +1,148 @@
+{
+  "pageTitle": "Wendy EBOUEA — Assistante en production événementielle",
+  "metaDescription": "CV de Wendy EBOUEA, Assistante en production événementielle.",
+  "ui": {
+    "skipLink": "Aller au contenu principal",
+    "navigationLabel": "Navigation principale",
+    "printButton": "Imprimer / PDF",
+    "themeDarkLabel": "Mode sombre",
+    "themeLightLabel": "Mode clair",
+    "switchToDark": "Activer le mode sombre",
+    "switchToLight": "Activer le mode clair",
+    "copyLinkButton": "Copier le lien",
+    "copyLinkSuccess": "Lien copié",
+    "copyLinkError": "Copie impossible",
+    "copyLinkErrorMessage": "Copie impossible. Copiez l’adresse depuis la barre du navigateur.",
+    "themeSaveError": "La préférence de thème n’a pas pu être enregistrée dans ce navigateur.",
+    "qrCodeOpen": "Afficher le QR code",
+    "qrCodeClose": "Masquer le QR code",
+    "qrCodeDescription": "Scannez ce code pour ouvrir le CV.",
+    "qrCodeLoading": "Préparation du QR code…",
+    "qrCodeReady": "QR code prêt à scanner.",
+    "qrCodeError": "Le QR code n’a pas pu être généré.",
+    "introLabel": "Candidature",
+    "introLink": "Découvrir mon parcours",
+    "contactLink": "Me contacter",
+    "profileHeading": "Profil",
+    "experienceHeading": "Expériences",
+    "educationHeading": "Formation",
+    "skillsHeading": "Compétences",
+    "languagesHeading": "Langues",
+    "projectsHeading": "Projets",
+    "contactHeading": "Contact",
+    "legalLink": "Mentions légales",
+    "availabilityLabel": "Disponible dès",
+    "mobilityLabel": "Mobilité",
+    "photoPlaceholder": "Photo à ajouter",
+    "emptyProjects": "Les projets pourront être ajoutés ici.",
+    "contactMessage": "En recherche d’un stage en production culturelle.",
+    "contactUnavailable": "Les coordonnées de contact pourront être ajoutées ici.",
+    "footer": "CV en ligne"
+  },
+  "navigation": [
+    {
+      "label": "Accueil",
+      "href": "#accueil"
+    },
+    {
+      "label": "Profil",
+      "href": "#profil"
+    },
+    {
+      "label": "Expériences",
+      "href": "#experiences"
+    },
+    {
+      "label": "Formation",
+      "href": "#formation"
+    },
+    {
+      "label": "Compétences",
+      "href": "#competences"
+    },
+    {
+      "label": "Langues",
+      "href": "#langues"
+    },
+    {
+      "label": "Projets",
+      "href": "#projets"
+    },
+    {
+      "label": "Contact",
+      "href": "#contact"
+    }
+  ],
+  "identity": {
+    "name": "Wendy EBOUEA",
+    "title": "Assistante en production événementielle",
+    "tagline": "Étudiante en M1 SMI à Paris-Saclay, je souhaite contribuer à des projets culturels avec rigueur, réactivité et curiosité.",
+    "initials": "WE",
+    "photo": "",
+    "availability": {
+      "from": "Mars 2027",
+      "mobility": "Partout en France et à l’étranger"
+    }
+  },
+  "profile": "Etudiante dynamique passionnée par le management événementiel et la gestion des entreprises culturelles. Je suis à la recherche d’une expérience dans la culture qui me permettra d’évoluer dans ce domaine. Ce qui m’anime c’est être sur le terrain, réunir les personnes, voir les divers fonctionnements qui mènent à la création d’un événement réussi et surtout faire vivre l’art.",
+  "experiences": [
+    {
+      "role": "Assistante de production (Accès/Cashless/Invitation)",
+      "organization": "Festival Beauregard (14)",
+      "description": "Paramétrage des points de vente via Weezpay en amont du festival et suivi du  cashless.  Gestion de la billetterie via Excel et envois des invitations aux partenaires.  Préparation et paramétrage des accès/badges des équipes, prestataires,  fournisseurs, artistes, stands.  Gestion de la régie hospitality des artistes (courses par loges, …).  Accueil des équipes, prestataires, fournisseurs, artistes sur le festival et remise  des accès.  Suivi et bilan de la billetterie, participants via des tableaux dynamiques croisés. "
+    },
+    {
+      "role": "Agent d’accueil",
+      "organization": "Festival Lollapalooza (75)",
+      "description": "Agent de terrain en charge de la vérification de la validité des billets à l’aide des  appareils de scans Weezevent. Gestion des flux aux abords des entrées, travail en  équipe, résolution des litiges. "
+    },
+    {
+      "role": "Agent d'accueil ",
+      "organization": "Jardins du Château de Versailles (78)",
+      "description": "Accueil chaleureux des visiteurs dans les jardins du château. Communication avec  la clientèle en anglais courant et gestion des flux aux abords des différentes stations du train. "
+    }
+  ],
+  "education": [
+    {
+      "degree": "Master 1 SMI",
+      "institution": "Université Paris-Saclay"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Gestion de projets",
+      "level": "Niveau à préciser"
+    },
+    {
+      "name": "Communication",
+      "level": "Niveau à préciser"
+    }
+  ],
+  "qualities": [
+    "Consciencieuse",
+    "Curieuse",
+    "Patiente ",
+    "Organisée ",
+    "Réactive",
+    "Rigoureuse"
+  ],
+  "languages": [
+    {
+      "name": "Anglais",
+      "level": "Courant (niveau C1)"
+    },
+    {
+      "name": "Allemand",
+      "level": "Intermédiaire (niveau B1-B2)"
+    },
+    {
+      "name": "Russe",
+      "level": "Débutant (option au lycée)"
+    }
+  ],
+  "projects": [],
+  "contact": {
+    "email": "wendebou@gmail.com",
+    "links": []
+  }
+}

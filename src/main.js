@@ -1,4 +1,5 @@
 import './style.css'
+import cv from '../sauvegarde-cv (1).json'
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -30,9 +31,93 @@ if (!dataElement || !app) {
   throw new Error('Impossible de charger les données du CV.')
 }
 
-const cv = JSON.parse(dataElement.textContent)
-
 const themeStorageKey = 'wendy-cv-theme'
+const languageStorageKey = 'wendy-cv-language'
+const mailtoLink = 'mailto:wendebou@gmail.com?subject=Opportunit%C3%A9%20-%20Management%20culturel%20%2F%20Production'
+
+const cvEn = {
+  pageTitle: 'Wendy EBOUEA — Cultural Production & Event Management',
+  metaDescription: 'CV of Wendy EBOUEA, cultural event production and project management.',
+  ui: {
+    ...cv.ui,
+    skipLink: 'Skip to main content',
+    navigationLabel: 'Main navigation',
+    printButton: 'Print / PDF',
+    themeDarkLabel: 'Dark mode',
+    themeLightLabel: 'Light mode',
+    switchToDark: 'Enable dark mode',
+    switchToLight: 'Enable light mode',
+    copyLinkButton: 'Copy link',
+    copyLinkSuccess: 'Link copied',
+    copyLinkError: 'Copy failed',
+    copyLinkErrorMessage: 'Copy failed. Copy the address from the browser bar.',
+    themeSaveError: 'The theme preference could not be saved in this browser.',
+    qrCodeOpen: 'Show QR code',
+    qrCodeClose: 'Hide QR code',
+    qrCodeDescription: 'Scan this code to open the CV.',
+    qrCodeLoading: 'Preparing QR code…',
+    qrCodeReady: 'QR code ready to scan.',
+    qrCodeError: 'The QR code could not be generated.',
+    introLabel: 'Profile',
+    introLink: 'Explore my experience',
+    contactLink: 'Contact me',
+    profileHeading: 'Profile',
+    experienceHeading: 'Experience',
+    educationHeading: 'Education',
+    skillsHeading: 'Skills',
+    languagesHeading: 'Languages',
+    projectsHeading: 'Projects',
+    contactHeading: 'Contact',
+    legalLink: 'Legal notice',
+    availabilityLabel: 'Available from',
+    mobilityLabel: 'Mobility',
+    photoPlaceholder: 'Photo to add',
+    emptyProjects: 'Projects can be added here.',
+    contactMessage: 'Seeking an internship in cultural production.',
+    contactUnavailable: 'Contact details can be added here.',
+    footer: 'Online CV',
+  },
+  navigation: [
+    { label: 'Home', href: '#accueil' },
+    { label: 'Profile', href: '#profil' },
+    { label: 'Experience', href: '#experiences' },
+    { label: 'Education', href: '#formation' },
+    { label: 'Skills', href: '#competences' },
+    { label: 'Languages', href: '#langues' },
+    { label: 'Projects', href: '#projets' },
+    { label: 'Contact', href: '#contact' },
+  ],
+  identity: {
+    ...cv.identity,
+    title: 'Cultural Event Production & Project Management',
+    tagline: 'M1 Strategy & International Management at Paris-Saclay, applying my training to cultural management, event production and artistic projects.',
+    availability: {
+      from: 'March 2027',
+      mobility: 'France and international',
+    },
+  },
+  profile: 'A dynamic M1 Strategy & International Management student at Paris-Saclay, with a strong interest in cultural management, event production and artistic projects. I bring an international perspective, operational rigor and a hands-on approach to building meaningful cultural experiences.',
+  experiences: [
+    { role: 'Production Assistant (Accreditation / Cashless / Invitations)', organization: 'Beauregard Festival (14)', description: 'Configured sales points through Weezpay before the festival and monitored cashless operations. Managed ticketing with Excel and partner invitation deliveries. Prepared accreditation badges for teams, providers, suppliers, artists and exhibitors. Supported artist hospitality operations and coordinated course requests. Welcomed teams and artists on site, distributed access credentials and followed ticketing reports using cross-referenced tables.' },
+    { role: 'Guest Services Agent', organization: 'Lollapalooza Festival (75)', description: 'Verified ticket validity with Weezevent scanners, managed visitor flows at entrances, worked collaboratively and resolved disputes.' },
+    { role: 'Guest Services Agent', organization: 'Gardens of the Palace of Versailles (78)', description: 'Welcomed visitors warmly and provided information in English, while managing visitor flows around the train stations.' },
+  ],
+  education: [
+    { degree: 'Master 1 — Strategy & International Management (SMI)', institution: 'Paris-Saclay University' },
+  ],
+  skills: [
+    { name: 'Project management', level: 'International perspective' },
+    { name: 'Communication', level: 'Professional' },
+  ],
+  qualities: ['Conscientious', 'Curious', 'Patient', 'Organised', 'Responsive', 'Rigorous'],
+  languages: [
+    { name: 'English', level: 'Fluent (C1)' },
+    { name: 'German', level: 'Intermediate (B1–B2)' },
+    { name: 'Russian', level: 'Beginner (high school)' },
+  ],
+  projects: cv.projects,
+  contact: cv.contact,
+}
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
 let savedTheme = null
 let themeStorageIssue = false
@@ -123,11 +208,11 @@ const getShareUrl = () => {
 }
 
 const photo = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+=*$/.test(cv.identity.photo || '')
-  ? `<img class="size-28 shrink-0 rounded-2xl border-2 border-white/40 object-cover shadow-xl sm:size-36" src="${escapeHtml(cv.identity.photo)}" alt="${escapeHtml(cv.identity.name)}" />`
-  : `<div class="grid size-28 shrink-0 place-items-center rounded-2xl border-2 border-dashed border-white/50 bg-white/10 text-center shadow-xl sm:size-36" role="img" aria-label="${escapeHtml(cv.ui.photoPlaceholder)}"><span><span class="block text-3xl font-semibold">${escapeHtml(cv.identity.initials)}</span><span class="mt-2 block max-w-20 text-xs leading-4 text-slate-100">${escapeHtml(cv.ui.photoPlaceholder)}</span></span></div>`
+  ? `<img class="size-28 shrink-0 rounded-md border border-white/40 object-cover shadow-sm sm:size-36" src="${escapeHtml(cv.identity.photo)}" alt="${escapeHtml(cv.identity.name)}" />`
+  : `<div class="grid size-28 shrink-0 place-items-center rounded-md border border-dashed border-[#E5DFD7] bg-white/10 text-center shadow-sm sm:size-36" role="img" aria-label="${escapeHtml(cv.ui.photoPlaceholder)}"><span><span class="block text-3xl font-semibold">${escapeHtml(cv.identity.initials)}</span><span class="mt-2 block max-w-20 text-xs leading-4 text-slate-100" data-i18n="photoPlaceholder">${escapeHtml(cv.ui.photoPlaceholder)}</span></span></div>`
 
 const safeHref = (value) => {
-  if (/^#[\w-]+$/.test(value) || /^mailto:[^\s@]+@[^\s@]+$/.test(value)) return value
+  if (/^#[\w-]+$/.test(value) || /^mailto:[^\s]+$/i.test(value)) return value
   if (/^https?:\/\/[^\s]+$/i.test(value)) return value
   return null
 }
@@ -154,50 +239,50 @@ const navigationIcons = {
 }
 
 const sectionHeading = (id, title) =>
-  `<h2 id="${id}-heading" class="mb-7 flex items-center gap-3 text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl"><i data-lucide="${sectionIcons[id]}" class="size-5 shrink-0 text-accent sm:size-6" aria-hidden="true"></i>${escapeHtml(title)}</h2>`
+  `<h2 id="${id}-heading" class="mb-7 flex items-center gap-3 font-serif text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl"><i data-lucide="${sectionIcons[id]}" class="size-5 shrink-0 text-accent sm:size-6" aria-hidden="true"></i><span data-i18n="${id}Heading">${escapeHtml(title)}</span></h2>`
 
 const experienceCards = cv.experiences.map((experience) => `
-  <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" data-reveal-item>
-    <div class="mb-4 h-1 w-12 rounded-full bg-accent" aria-hidden="true"></div>
-    <h3 class="text-lg font-semibold text-slate-950">${escapeHtml(experience.role)}</h3>
-    <p class="mt-1 font-medium text-accent">${escapeHtml(experience.organization)}</p>
-    <p class="mt-4 leading-7 text-slate-700">${escapeHtml(experience.description)}</p>
+  <article class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8" data-reveal-item data-experience="${cv.experiences.indexOf(experience)}">
+    <div class="mb-4 h-px w-12 bg-accent" aria-hidden="true"></div>
+    <h3 class="font-serif text-xl font-semibold text-slate-950" data-experience-role>${escapeHtml(experience.role)}</h3>
+    <p class="mt-1 font-medium text-accent" data-experience-org>${escapeHtml(experience.organization)}</p>
+    <p class="mt-4 leading-7 text-slate-700" data-experience-description>${escapeHtml(experience.description)}</p>
   </article>
 `).join('')
 
 const educationCards = cv.education.map((item) => `
-  <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8" data-reveal-item>
-    <h3 class="text-lg font-semibold text-slate-950">${escapeHtml(item.degree)}</h3>
-    <p class="mt-2 leading-7 text-slate-700">${escapeHtml(item.institution)}</p>
+  <article class="rounded-md border border-slate-200 bg-white p-6 shadow-sm sm:p-8" data-reveal-item data-education="${cv.education.indexOf(item)}">
+    <h3 class="font-serif text-xl font-semibold text-slate-950" data-education-degree>${escapeHtml(item.degree)}</h3>
+    <p class="mt-2 leading-7 text-slate-700" data-education-institution>${escapeHtml(item.institution)}</p>
   </article>
 `).join('')
 
 const skillCards = cv.skills.map((skill) => `
-  <li class="flex items-center justify-between gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-    <span class="font-medium text-slate-900">${escapeHtml(skill.name)}</span>
-    <span class="shrink-0 rounded-full bg-accent/5 px-3 py-1 text-sm font-medium text-accent">${escapeHtml(skill.level)}</span>
+  <li class="flex items-center justify-between gap-4 rounded-md border border-slate-200 bg-white p-5 shadow-sm" data-skill="${cv.skills.indexOf(skill)}">
+    <span class="font-medium text-slate-900" data-skill-name>${escapeHtml(skill.name)}</span>
+    <span class="shrink-0 rounded-md bg-accent/5 px-3 py-1 text-sm font-medium text-accent" data-skill-level>${escapeHtml(skill.level)}</span>
   </li>
 `).join('')
 
 const languageCards = cv.languages.map((language) => `
-  <li class="flex items-center justify-between gap-4 border-b border-slate-200 py-4 last:border-b-0">
-    <span class="font-medium text-slate-900">${escapeHtml(language.name)}</span>
-    <span class="text-sm text-slate-600">${escapeHtml(language.level)}</span>
+  <li class="flex items-center justify-between gap-4 border-b border-slate-200 py-4 last:border-b-0" data-language="${cv.languages.indexOf(language)}">
+    <span class="font-medium text-slate-900" data-language-name>${escapeHtml(language.name)}</span>
+    <span class="text-sm text-slate-600" data-language-level>${escapeHtml(language.level)}</span>
   </li>
 `).join('')
 
 const projectCards = cv.projects.length
   ? cv.projects.map((project) => `
-    <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" data-reveal-item>
-      <h3 class="font-semibold text-slate-950">${escapeHtml(project.name)}</h3>
-      <p class="mt-3 leading-7 text-slate-700">${escapeHtml(project.description)}</p>
+    <article class="rounded-md border border-slate-200 bg-white p-6 shadow-sm" data-reveal-item data-project="${cv.projects.indexOf(project)}">
+      <h3 class="font-serif text-xl font-semibold text-slate-950" data-project-name>${escapeHtml(project.name)}</h3>
+      <p class="mt-3 leading-7 text-slate-700" data-project-description>${escapeHtml(project.description)}</p>
     </article>
   `).join('')
-  : `<p class="rounded-2xl border border-dashed border-slate-300 bg-white p-6 leading-7 text-slate-700" data-reveal-item>${escapeHtml(cv.ui.emptyProjects)}</p>`
+  : `<p class="rounded-md border border-dashed border-slate-300 bg-white p-6 leading-7 text-slate-700" data-reveal-item data-i18n="emptyProjects">${escapeHtml(cv.ui.emptyProjects)}</p>`
 
 const contactLinks = [
   ...(cv.contact.email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cv.contact.email)
-    ? [{ label: cv.contact.email, href: `mailto:${cv.contact.email}` }]
+    ? [{ label: cv.contact.email, href: mailtoLink }]
     : []),
   ...cv.contact.links,
 ].map((link) => {
@@ -205,7 +290,7 @@ const contactLinks = [
   if (!href) return ''
   const external = /^https?:\/\//i.test(href)
   const icon = href.startsWith('mailto:') ? 'mail' : external ? 'external-link' : 'link'
-  return `<a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-accent px-5 py-2 font-medium text-white transition-colors hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noreferrer"' : ''}><i data-lucide="${icon}" class="size-4 shrink-0" aria-hidden="true"></i>${escapeHtml(link.label)}</a>`
+  return `<a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-accent px-5 py-2 font-medium text-white transition-colors hover:bg-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent" href="${escapeHtml(href)}"${external ? ' target="_blank" rel="noreferrer"' : ''}><i data-lucide="${icon}" class="size-4 shrink-0" aria-hidden="true"></i>${escapeHtml(link.label)}</a>`
 }).join('')
 
 const themeActionText = currentTheme === 'dark' ? cv.ui.switchToLight : cv.ui.switchToDark
@@ -222,8 +307,9 @@ app.innerHTML = `
         <span class="truncate text-sm font-semibold text-slate-950 sm:text-base">${escapeHtml(cv.identity.name)}</span>
       </a>
       <div class="flex shrink-0 items-center gap-2">
-        <button id="theme-toggle" class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-2 text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-3" type="button" aria-label="${escapeHtml(themeActionText)}" aria-pressed="${currentTheme === 'dark'}" title="${escapeHtml(themeActionText)}"><i data-lucide="${currentTheme === 'dark' ? 'sun' : 'moon'}" class="size-5" aria-hidden="true"></i><span class="hidden text-sm font-semibold sm:inline" data-theme-visible>${escapeHtml(currentTheme === 'dark' ? cv.ui.themeLightLabel : cv.ui.themeDarkLabel)}</span></button>
-        <button id="print-cv" class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" type="button"><i data-lucide="printer" class="size-4 shrink-0" aria-hidden="true"></i>${escapeHtml(cv.ui.printButton)}</button>
+        <button id="language-toggle" class="inline-flex min-h-11 shrink-0 items-center justify-center rounded-md border border-[#E5DFD7] px-3 text-sm font-semibold text-[#4A3525] transition-colors hover:bg-[#F9F7F4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" type="button" aria-label="Changer de langue / Change language" aria-pressed="false"><span id="language-label">FR | EN</span></button>
+        <button id="theme-toggle" class="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md border border-slate-300 bg-white px-2 text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent sm:px-3" type="button" aria-label="${escapeHtml(themeActionText)}" aria-pressed="${currentTheme === 'dark'}" title="${escapeHtml(themeActionText)}"><i data-lucide="${currentTheme === 'dark' ? 'sun' : 'moon'}" class="size-5" aria-hidden="true"></i><span class="hidden text-sm font-semibold sm:inline" data-theme-visible>${escapeHtml(currentTheme === 'dark' ? cv.ui.themeLightLabel : cv.ui.themeDarkLabel)}</span></button>
+        <button id="print-cv" class="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-md border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" type="button"><i data-lucide="printer" class="size-4 shrink-0" aria-hidden="true"></i><span data-i18n="printButton">${escapeHtml(cv.ui.printButton)}</span></button>
       </div>
     </div>
     <nav class="border-t border-slate-100" aria-label="${escapeHtml(cv.ui.navigationLabel)}">
@@ -231,7 +317,7 @@ app.innerHTML = `
         ${cv.navigation.map((item) => {
           const href = safeHref(item.href)
           return href
-            ? `<li class="shrink-0"><a class="inline-flex min-h-10 items-center gap-2 rounded-full px-3 text-sm font-medium text-slate-700 transition-colors hover:bg-accent/5 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent" href="${escapeHtml(href)}">${navigationIcons[href] ? `<i data-lucide="${navigationIcons[href]}" class="size-4 shrink-0" aria-hidden="true"></i>` : ''}${escapeHtml(item.label)}</a></li>`
+            ? `<li class="shrink-0"><a class="inline-flex min-h-10 items-center gap-2 rounded-md px-3 text-sm font-medium text-slate-700 transition-colors hover:bg-accent/5 hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent" href="${escapeHtml(href)}" data-nav="${escapeHtml(href)}">${navigationIcons[href] ? `<i data-lucide="${navigationIcons[href]}" class="size-4 shrink-0" aria-hidden="true"></i>` : ''}${escapeHtml(item.label)}</a></li>`
             : ''
         }).join('')}
       </ul>
@@ -239,27 +325,27 @@ app.innerHTML = `
   </header>
 
   <main id="main" class="mx-auto max-w-6xl px-4 pb-16 pt-36 sm:px-6 sm:pt-32 lg:px-8">
-    <section id="accueil" class="scroll-mt-36 grid items-center gap-6 rounded-3xl bg-primary px-6 py-8 text-white sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-9 sm:px-10 sm:py-12">
+    <section id="accueil" class="scroll-mt-36 grid items-center gap-8 rounded-md border border-[#E5DFD7] bg-primary px-6 py-8 text-white sm:grid-cols-[9rem_minmax(0,1fr)] sm:gap-10 sm:px-10 sm:py-12">
       ${photo}
       <div class="min-w-0">
-        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-200">${escapeHtml(cv.ui.introLabel)}</p>
+        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-slate-200" data-i18n="introLabel">${escapeHtml(cv.ui.introLabel)}</p>
         <h1 class="mt-3 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl" data-hero-heading>${escapeHtml(cv.identity.name)}</h1>
-        <p class="mt-3 text-xl font-medium text-slate-100 sm:text-2xl" data-hero-subtitle>${escapeHtml(cv.identity.title)}</p>
-        <p class="mt-4 max-w-3xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8">${escapeHtml(cv.identity.tagline)}</p>
+        <p class="mt-3 font-serif text-xl font-medium text-slate-100 sm:text-2xl" data-hero-subtitle>${escapeHtml(cv.identity.title)}</p>
+        <p class="mt-4 max-w-3xl text-base leading-7 text-slate-100 sm:text-lg sm:leading-8" data-hero-tagline>${escapeHtml(cv.identity.tagline)}</p>
         <ul class="mt-5 flex flex-wrap gap-2" aria-label="${escapeHtml(cv.ui.availabilityLabel)}">
-          <li class="inline-flex items-center gap-2 rounded-full border border-white/40 bg-black/15 px-4 py-2 text-sm leading-5 text-white"><i data-lucide="calendar-days" class="size-4 shrink-0" aria-hidden="true"></i><span><span class="font-semibold">${escapeHtml(cv.ui.availabilityLabel)} :</span> ${escapeHtml(cv.identity.availability.from)}</span></li>
-          <li class="inline-flex items-center gap-2 rounded-full border border-white/40 bg-black/15 px-4 py-2 text-sm leading-5 text-white"><i data-lucide="map-pin" class="size-4 shrink-0" aria-hidden="true"></i><span><span class="font-semibold">${escapeHtml(cv.ui.mobilityLabel)} :</span> ${escapeHtml(cv.identity.availability.mobility)}</span></li>
+          <li class="inline-flex items-center gap-2 rounded-md border border-white/40 bg-black/15 px-4 py-2 text-sm leading-5 text-white"><i data-lucide="calendar-days" class="size-4 shrink-0" aria-hidden="true"></i><span><span class="font-semibold" data-i18n="availabilityLabel">${escapeHtml(cv.ui.availabilityLabel)} :</span> <span data-availability-from>${escapeHtml(cv.identity.availability.from)}</span></span></li>
+          <li class="inline-flex items-center gap-2 rounded-md border border-white/40 bg-black/15 px-4 py-2 text-sm leading-5 text-white"><i data-lucide="map-pin" class="size-4 shrink-0" aria-hidden="true"></i><span><span class="font-semibold" data-i18n="mobilityLabel">${escapeHtml(cv.ui.mobilityLabel)} :</span> <span data-availability-mobility>${escapeHtml(cv.identity.availability.mobility)}</span></span></li>
         </ul>
         <div class="mt-7 flex flex-wrap gap-3" data-hero-actions>
-          <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-white px-5 py-2 font-semibold text-primary transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#experiences"><i data-lucide="arrow-right" class="size-4 shrink-0" aria-hidden="true"></i>${escapeHtml(cv.ui.introLink)}</a>
-          <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/50 px-5 py-2 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#contact"><i data-lucide="mail" class="size-4 shrink-0" aria-hidden="true"></i>${escapeHtml(cv.ui.contactLink)}</a>
-          <button id="copy-link" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-white/50 bg-white/10 px-5 py-2 font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white print:hidden" type="button"><i data-lucide="copy" class="size-4 shrink-0" aria-hidden="true"></i><span id="copy-link-label" aria-live="polite">${escapeHtml(cv.ui.copyLinkButton)}</span></button>
+          <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-white px-5 py-2 font-semibold text-primary transition-colors hover:bg-background focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="#experiences"><i data-lucide="arrow-right" class="size-4 shrink-0" aria-hidden="true"></i><span data-i18n="introLink">${escapeHtml(cv.ui.introLink)}</span></a>
+          <a class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-white/50 px-5 py-2 font-semibold text-white transition-colors hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="${mailtoLink}"><i data-lucide="mail" class="size-4 shrink-0" aria-hidden="true"></i><span data-i18n="contactLink">${escapeHtml(cv.ui.contactLink)}</span></a>
+          <button id="copy-link" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-white/50 bg-white/10 px-5 py-2 font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white print:hidden" type="button"><i data-lucide="copy" class="size-4 shrink-0" aria-hidden="true"></i><span id="copy-link-label" aria-live="polite" data-i18n="copyLinkButton">${escapeHtml(cv.ui.copyLinkButton)}</span></button>
         </div>
         <details id="share-qr" class="mt-3 w-fit print:hidden">
-          <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-full border border-white/50 bg-white/10 px-4 py-2 font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"><i data-lucide="qr-code" class="size-4 shrink-0" aria-hidden="true"></i><span data-qr-label>${escapeHtml(cv.ui.qrCodeOpen)}</span></summary>
-          <div class="qr-panel mt-3 flex w-fit max-w-full flex-col items-center gap-2 rounded-2xl border p-3 shadow-lg">
+          <summary class="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-md border border-white/50 bg-white/10 px-4 py-2 font-semibold text-white transition-colors hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"><i data-lucide="qr-code" class="size-4 shrink-0" aria-hidden="true"></i><span data-qr-label>${escapeHtml(cv.ui.qrCodeOpen)}</span></summary>
+          <div class="qr-panel mt-3 flex w-fit max-w-full flex-col items-center gap-2 rounded-md border p-3 shadow-sm">
             <div id="qr-code" class="qr-square"><span id="qr-message" class="qr-message">${escapeHtml(cv.ui.qrCodeLoading)}</span></div>
-            <p class="qr-description">${escapeHtml(cv.ui.qrCodeDescription)}</p>
+            <p class="qr-description" data-i18n="qrCodeDescription">${escapeHtml(cv.ui.qrCodeDescription)}</p>
             <span id="qr-status" class="sr-only" role="status" aria-live="polite"></span>
           </div>
         </details>
@@ -268,9 +354,9 @@ app.innerHTML = `
 
     <section id="profil" class="scroll-mt-36 py-14 sm:py-16" aria-labelledby="profil-heading">
       ${sectionHeading('profil', cv.ui.profileHeading)}
-      <p class="max-w-4xl text-lg leading-8 text-slate-700" data-reveal-item>${escapeHtml(cv.profile)}</p>
+      <p class="max-w-4xl text-lg leading-8 text-slate-700" data-reveal-item data-profile>${escapeHtml(cv.profile)}</p>
       <ul class="mt-6 flex flex-wrap gap-2" aria-label="${escapeHtml(cv.ui.profileHeading)}">
-        ${cv.qualities.map((quality) => `<li class="rounded-full border border-accent/30 bg-accent/5 px-4 py-2 text-sm font-medium text-accent" data-reveal-item>${escapeHtml(quality)}</li>`).join('')}
+        ${cv.qualities.map((quality, index) => `<li class="rounded-md border border-accent/30 bg-accent/5 px-4 py-2 text-sm font-medium text-accent" data-reveal-item data-quality="${index}">${escapeHtml(quality)}</li>`).join('')}
       </ul>
     </section>
 
@@ -291,7 +377,7 @@ app.innerHTML = `
 
     <section id="langues" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="langues-heading">
       ${sectionHeading('langues', cv.ui.languagesHeading)}
-      <ul class="max-w-2xl rounded-2xl border border-slate-200 bg-white px-5 shadow-sm sm:px-7">${languageCards}</ul>
+      <ul class="max-w-2xl rounded-md border border-slate-200 bg-white px-5 shadow-sm sm:px-7">${languageCards}</ul>
     </section>
 
     <section id="projets" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="projets-heading">
@@ -301,8 +387,8 @@ app.innerHTML = `
 
     <section id="contact" class="scroll-mt-36 border-t border-slate-200 py-14 sm:py-16" aria-labelledby="contact-heading">
       ${sectionHeading('contact', cv.ui.contactHeading)}
-      <div class="rounded-2xl bg-slate-100 p-6 sm:p-8">
-        <p class="text-lg font-medium text-slate-900">${escapeHtml(cv.ui.contactMessage)}</p>
+      <div class="rounded-md border border-[#E5DFD7] bg-slate-100 p-6 sm:p-8">
+        <p class="text-lg font-medium text-slate-900" data-i18n="contactMessage">${escapeHtml(cv.ui.contactMessage)}</p>
         ${contactLinks
           ? `<div class="mt-5 flex flex-wrap gap-3">${contactLinks}</div>`
           : `<p class="mt-3 leading-7 text-slate-700">${escapeHtml(cv.ui.contactUnavailable)}</p>`}
@@ -311,12 +397,95 @@ app.innerHTML = `
   </main>
 
   <footer class="border-t border-slate-200 bg-white px-4 py-6 text-center text-sm text-slate-600">
-    <p>${escapeHtml(cv.identity.name)} · ${escapeHtml(cv.ui.footer)} · <a class="font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="./mentions-legales.html">${escapeHtml(cv.ui.legalLink)}</a></p>
+    <p>${escapeHtml(cv.identity.name)} · <span data-i18n="footer">${escapeHtml(cv.ui.footer)}</span> · <a class="font-medium text-accent underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent" href="./mentions-legales.html" data-i18n="legalLink">${escapeHtml(cv.ui.legalLink)}</a></p>
   </footer>
   <div id="action-status" class="pointer-events-none fixed bottom-4 left-4 right-4 z-[70] mx-auto hidden w-fit max-w-lg rounded-xl bg-slate-900 px-4 py-3 text-center text-sm font-medium text-white shadow-lg print:hidden" role="status" aria-live="polite"></div>
 `
 
 createIcons({ icons: lucideIcons })
+
+let currentLanguage = 'fr'
+try {
+  const savedLanguage = window.localStorage.getItem(languageStorageKey)
+  if (savedLanguage === 'fr' || savedLanguage === 'en') currentLanguage = savedLanguage
+} catch (error) {
+  console.warn('Impossible de lire la langue enregistrée.', error)
+}
+
+const setLanguage = (language, persist = false) => {
+  currentLanguage = language
+  const localized = language === 'en' ? cvEn : cv
+  document.documentElement.lang = language
+  document.title = localized.pageTitle
+  document.querySelector('meta[name="description"]')?.setAttribute('content', localized.metaDescription)
+
+  document.querySelectorAll('[data-i18n]').forEach((element) => {
+    const key = element.dataset.i18n
+    if (localized.ui[key] !== undefined) element.textContent = localized.ui[key]
+  })
+
+  document.querySelector('[data-hero-subtitle]').textContent = localized.identity.title
+  document.querySelector('[data-hero-tagline]').textContent = localized.identity.tagline
+  document.querySelector('[data-availability-from]').textContent = localized.identity.availability.from
+  document.querySelector('[data-availability-mobility]').textContent = localized.identity.availability.mobility
+  document.querySelector('[data-profile]').textContent = localized.profile
+  const qrLabel = document.querySelector('[data-qr-label]')
+  if (qrLabel) qrLabel.textContent = document.querySelector('#share-qr').open
+    ? localized.ui.qrCodeClose
+    : localized.ui.qrCodeOpen
+
+  document.querySelectorAll('[data-nav]').forEach((element) => {
+    const item = localized.navigation.find((entry) => entry.href === element.dataset.nav)
+    if (item) element.lastChild.textContent = item.label
+  })
+
+  document.querySelectorAll('[data-quality]').forEach((element) => {
+    const quality = localized.qualities[Number(element.dataset.quality)]
+    if (quality) element.textContent = quality
+  })
+  document.querySelectorAll('[data-experience]').forEach((element) => {
+    const experience = localized.experiences[Number(element.dataset.experience)]
+    if (!experience) return
+    element.querySelector('[data-experience-role]').textContent = experience.role
+    element.querySelector('[data-experience-org]').textContent = experience.organization
+    element.querySelector('[data-experience-description]').textContent = experience.description
+  })
+  document.querySelectorAll('[data-education]').forEach((element) => {
+    const item = localized.education[Number(element.dataset.education)]
+    if (!item) return
+    element.querySelector('[data-education-degree]').textContent = item.degree
+    element.querySelector('[data-education-institution]').textContent = item.institution
+  })
+  document.querySelectorAll('[data-skill]').forEach((element) => {
+    const skill = localized.skills[Number(element.dataset.skill)]
+    if (!skill) return
+    element.querySelector('[data-skill-name]').textContent = skill.name
+    element.querySelector('[data-skill-level]').textContent = skill.level
+  })
+  document.querySelectorAll('[data-language]').forEach((element) => {
+    const item = localized.languages[Number(element.dataset.language)]
+    if (!item) return
+    element.querySelector('[data-language-name]').textContent = item.name
+    element.querySelector('[data-language-level]').textContent = item.level
+  })
+
+  const languageButton = document.querySelector('#language-toggle')
+  languageButton.setAttribute('aria-pressed', String(language === 'en'))
+  document.querySelector('#language-label').textContent = language === 'en' ? 'EN | FR' : 'FR | EN'
+
+  updateThemeButton()
+  if (persist) {
+    try {
+      window.localStorage.setItem(languageStorageKey, language)
+    } catch (error) {
+      console.warn('Impossible d’enregistrer la langue.', error)
+    }
+  }
+}
+
+document.querySelector('#language-toggle').addEventListener('click', () => {
+  setLanguage(currentLanguage === 'fr' ? 'en' : 'fr', true)
+})
 
 const actionStatus = document.querySelector('#action-status')
 let actionStatusTimer = 0
@@ -330,8 +499,9 @@ const showActionFeedback = (message) => {
 
 const updateThemeButton = () => {
   const button = document.querySelector('#theme-toggle')
-  const actionText = currentTheme === 'dark' ? cv.ui.switchToLight : cv.ui.switchToDark
-  const visibleText = currentTheme === 'dark' ? cv.ui.themeLightLabel : cv.ui.themeDarkLabel
+  const localized = currentLanguage === 'en' ? cvEn : cv
+  const actionText = currentTheme === 'dark' ? localized.ui.switchToLight : localized.ui.switchToDark
+  const visibleText = currentTheme === 'dark' ? localized.ui.themeLightLabel : localized.ui.themeDarkLabel
   button.setAttribute('aria-label', actionText)
   button.setAttribute('aria-pressed', String(currentTheme === 'dark'))
   button.title = actionText
@@ -356,6 +526,8 @@ const setTheme = (theme, persist = false) => {
     showActionFeedback(cv.ui.themeSaveError)
   }
 }
+
+if (currentLanguage === 'en') setLanguage('en')
 
 document.querySelector('#theme-toggle').addEventListener('click', () => {
   setTheme(currentTheme === 'dark' ? 'light' : 'dark', true)
